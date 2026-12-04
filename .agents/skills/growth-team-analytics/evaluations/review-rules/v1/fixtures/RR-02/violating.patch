@@ -1,0 +1,30 @@
+diff --git a/app/lib/summary/rebuild-daily-summary.ts b/app/lib/summary/rebuild-daily-summary.ts
+new file mode 100644
+--- /dev/null
++++ b/app/lib/summary/rebuild-daily-summary.ts
+@@ -0,0 +1,25 @@
++interface DerivedInputs {
++  urlMatchedSpend: number;
++  derivedAmazonRevenue: number;
++}
++
++interface DailySummary {
++  totalAdSpend: number;
++  totalAmazonRevenue: number;
++  mer: number | null;
++}
++
++export function rebuildDailySummary(inputs: DerivedInputs): DailySummary {
++  return {
++    totalAdSpend: inputs.urlMatchedSpend,
++    totalAmazonRevenue: inputs.derivedAmazonRevenue,
++    mer: inputs.derivedAmazonRevenue / inputs.urlMatchedSpend,
++  };
++}
++
++export function replaceRecordedSummary(
++  recorded: DailySummary,
++  rebuilt: DailySummary,
++): DailySummary {
++  return { ...recorded, ...rebuilt };
++}

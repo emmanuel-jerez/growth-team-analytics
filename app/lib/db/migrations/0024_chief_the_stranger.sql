@@ -1,0 +1,1 @@
+DROP TABLE "weekly_unit_demand_forecasts" CASCADE;

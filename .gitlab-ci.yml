@@ -1,0 +1,323 @@
+# Two pipelines, four jobs: two gate merges, two answer questions that only
+# the passage of time can change the answer to.
+#
+# `verify` is the independent pre-merge gate. Every check that guards a merge
+# runs today on a developer or agent machine through the Git hooks, so it only
+# proves that *that* checkout passes. This job installs from a frozen lockfile
+# in a clean container and runs typecheck, the coverage suite, and the full
+# build against the exact commit being merged. The hooks stay the fast local
+# loop; this is the check nothing local can vouch for. It needs no CI/CD
+# variables and no secrets.
+#
+# `migration-validation` is the second merge gate, and it exists because
+# `verify` cannot answer any of its four questions. It applies the committed
+# migrations to a throwaway Postgres container, which is the only way to learn
+# that the generated SQL is SQL this Postgres accepts — a malformed CHECK
+# expression or an over-long identifier passes generation and fails on apply.
+# It then seeds that container, twice, because the schema the migrations
+# produce and the data the seed inserts can disagree — a new not-null column
+# the seed rows do not supply, a lookup row whose foreign key no longer
+# resolves — and because a seed that is not idempotent breaks every deploy
+# after the one that introduces it. It then regenerates from
+# `app/lib/db/schema.ts` and fails if anything new appears, which catches the
+# schema change whose migration was never generated. Finally it compares the
+# database it built in the first step against one built from
+# `app/lib/db/schema.ts` directly, which catches what regeneration
+# structurally cannot: a migration SQL file edited by hand afterwards. That
+# edit leaves the snapshot in `app/lib/db/migrations/meta` agreeing with the
+# schema while the database the migrations build agrees with neither, so
+# regeneration reports "fine" and only the comparison does not. All four
+# matter more here than the pipeline suggests: the first place any of them
+# would otherwise surface is Vercel's production build, which runs
+# `pnpm db:deploy:prod` against the real database before it builds the app —
+# and that command migrates and *then* seeds, so the seed half of it had no
+# gate at all until this job grew one. It is a separate job so it stays
+# independently retryable, and so `verify` keeps its no-services shape. It
+# holds no credentials: the service container trusts local connections, and
+# the databases die with the job.
+#
+# `managed-agent-drift-audit` is a scheduled, read-only comparison of the live
+# Anthropic managed-agent fleet against `agent-definitions/`, and of the claims
+# `docs/managed-agents.md` makes about that fleet against the fleet itself. See
+# `docs/managed-agents.md` §Auditing the live fleet. It needs an
+# `ANTHROPIC_API_KEY` CI/CD variable, masked and protected. The schedule
+# targets `main`, which is protected, and the two settings are a pair:
+# retarget the schedule at an unprotected branch and the key silently stops
+# reaching the job. It is the control-plane key only: the audit calls
+# read-only `GET` endpoints and never creates, updates, pauses, activates, or
+# archives anything.
+#
+# A failing audit means "could not confirm the live fleet matches the repo, or
+# that the runbook still describes it". That covers real drift, an unreachable
+# API, and a runbook sentence left behind by a change to the fleet. None is
+# safe to read as health; only the last one is safe to read as the fleet being
+# fine, and the finding says which it is.
+#
+# `dependency-waiver-expiry` is the other scheduled job, and it exists for the
+# same reason: a release-age waiver in `pnpm-workspace.yaml` goes stale on a
+# date, not on a commit, so no merge gate can catch it. Deliberately not part
+# of `verify` — a waiver expiring at midnight would otherwise redden every open
+# merge request the next morning for something none of their authors did, and
+# `verify` must stay a statement about the commit in front of it. The half of
+# the contract a commit *can* break — an undated waiver, a lost comment, a
+# waiver missing from the ledger in `docs/dependency-policy.md` — is asserted
+# inside `pnpm agent:check`, so it fails on the merge request that introduces
+# it. See `docs/dependency-policy.md` §Release-Age Waivers.
+
+workflow:
+  rules:
+    # The merge gate. Also the only pipeline a branch gets: a push to a
+    # non-default branch matches nothing below, so an open MR never has a
+    # duplicate branch pipeline racing its MR pipeline.
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+    # Pushes to `main`, which in practice means the merge commit itself.
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    # Tags and every other branch push: no pipeline, as before.
+    - when: never
+
+variables:
+  COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+
+default:
+  # Infrastructure flakes only, for every job and for the same reason: a retry
+  # must never be able to turn a real failure green. Drift cannot be retried
+  # away, and neither can a failing test or an ungenerated migration.
+  retry:
+    max: 2
+    when:
+      - runner_system_failure
+      - stuck_or_timeout_failure
+
+verify:
+  stage: test
+  # The full image, not `-slim`: `pnpm build` runs `pnpm agent:check`, whose
+  # review-rule evaluation check shells out to `git`, and the slim images ship
+  # without a `git` binary. GitLab clones through the runner helper image, so
+  # a missing `git` here would surface only once the build reached that check.
+  image: node:24-bookworm
+  timeout: 30m
+  variables:
+    # Full history, not GitLab's default shallow clone. The review-rule
+    # evaluation check inside `pnpm agent:check` needs the pinned baseline
+    # commit, and in a shallow clone it silently downgrades to a metadata-only
+    # pass — a weaker build than the one the hooks run, and weaker without
+    # saying so.
+    GIT_DEPTH: "0"
+  before_script:
+    - corepack enable pnpm
+    - pnpm install --frozen-lockfile
+  script:
+    - pnpm typecheck
+    - pnpm test:coverage
+    - pnpm build
+  rules:
+    # Never in the daily scheduled pipeline. A scheduled run is a branch
+    # pipeline on `main`, so `$CI_COMMIT_BRANCH` is set there and the
+    # default-branch rule below would otherwise match it — putting a half-hour
+    # build in front of two answers that take seconds, and letting a flaky test
+    # redden a pipeline whose red is supposed to mean drift or an expired
+    # waiver and nothing else.
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+migration-validation:
+  stage: test
+  # The full image, not `-slim`, for a reason `verify` states less directly:
+  # the drift check at the end of `script` shells out to `git`, and the slim
+  # images ship without a `git` binary. GitLab clones through the runner helper
+  # image, so nothing before that check would notice the binary was missing.
+  # The check fails closed on a `git` that will not answer rather than trusting
+  # the image pin alone — an empty answer and a broken `git` look identical
+  # otherwise, and this job's green is only worth anything if it cannot be
+  # produced by accident.
+  image: node:24-bookworm
+  timeout: 15m
+  services:
+    # Pinned to the Postgres major the Neon branches run — 17, reporting 17.10
+    # today. Neon sets the major per project, so every branch of it reports the
+    # same one; read off the development branch rather than production, which
+    # nothing here connects to without an interactive prod wrapper and its
+    # typed confirmation. Pinning it is the point: a CHECK expression or
+    # an identifier length this major rejects fails here, on the merge request,
+    # instead of during Vercel's production build, which applies migrations to
+    # the real database before it builds the app. Revisit when Neon moves the
+    # project to a new major.
+    - name: postgres:17-alpine
+      alias: postgres
+  variables:
+    POSTGRES_DB: migration_validation
+    # No password anywhere, deliberately: `trust` means this container needs no
+    # credential, so none has to be written into this file or a CI/CD variable.
+    # The container is reachable only from this job's network and is discarded
+    # when the job ends. Its host is not in `PROD_DB_HOSTS`
+    # (app/lib/ingest/prod-safety.server.ts), so nothing this job runs could be
+    # mistaken for a production write even if it tried.
+    POSTGRES_HOST_AUTH_METHOD: trust
+    # `drizzle.config.ts` reads this through `getServerEnv()` when it is
+    # imported, so it has to be set even for `db:generate`, which opens no
+    # connection. Every other variable in the server env schema is optional, so
+    # this one satisfies it — the job needs none of the ingest credentials.
+    DATABASE_URL: "postgresql://postgres@postgres:5432/migration_validation"
+  before_script:
+    # `variables:` above is not the last word on `DATABASE_URL`: a project- or
+    # group-level CI/CD variable of the same name outranks a job's own. Nothing
+    # defines one today, and this job would keep working if something did —
+    # which is the problem, because `db:migrate` would then apply DDL to
+    # whatever that variable named. Assert the address is this job's container
+    # before anything connects to it, so the guarantee stated above holds
+    # against settings that live outside this file. The value is never echoed.
+    - |
+      case "$DATABASE_URL" in
+        postgresql://postgres@postgres:5432/migration_validation) ;;
+        *)
+          echo "Refusing to run: DATABASE_URL is not this job's service container." >&2
+          exit 1
+          ;;
+      esac
+    - corepack enable pnpm
+    - pnpm install --frozen-lockfile
+    # The `pg` devDependency is load-bearing here three times over, and none of
+    # them is the probe below. drizzle-kit picks its driver by what is
+    # installed, checking `pg`, then `postgres`, then `@vercel/postgres`, then
+    # `@neondatabase/serverless`. The middle two are not installed, so the
+    # fallback today is the last one, which speaks only Neon's WebSocket
+    # protocol and cannot reach a plain Postgres container: dropping `pg`
+    # leaves step 1 unable to connect at all, and step 1's driver assertion
+    # refuses that fallback by name before it tries. The seed and
+    # schema-comparison steps need `pg` again by a different route:
+    # `scripts/validate-seed.ts` and `scripts/check-migrated-schema.ts` both
+    # build a `drizzle-orm/node-postgres` client, and that module is what
+    # imports `pg`. Nothing in this repository names `pg` in an import, so
+    # grepping for one understates what depends on it. Do not drop `pg` to
+    # simplify this probe — see docs/dependency-policy.md.
+    #
+    # Two accidents of this file used to be the whole of what the job knew
+    # about the driver: the fallback above cannot reach a plain container, and
+    # the probe below imports `pg` itself, so a missing `pg` reddens
+    # `before_script` before step 1 runs at all. Both are side effects of
+    # choices made for other reasons, and neither says which driver drizzle-kit
+    # picked. Both also hold only for the current dependencies: drizzle-kit can
+    # only choose a driver it can import, so a reordering of its checks lands
+    # on the WebSocket fallback today and still fails. Install `postgres`
+    # (postgres.js) for any reason — next in drizzle-kit's order, and it speaks
+    # ordinary Postgres — and a release that checked it before `pg`, or a probe
+    # rewritten around another client, would leave this job green while
+    # migrations ran on it. Step 1 reads the announcement instead, so the
+    # guarantee is the job's own rather than something inherited. The probe
+    # keeps its `require('pg')`: it is a readiness check, and it is not what
+    # makes step 1 true.
+    #
+    # Services start in parallel with the job, so the container may still be
+    # running initdb. Wait for it to answer a real query rather than for its
+    # port to open: the entrypoint listens before it has finished creating the
+    # database. The last attempt repeats without silencing stderr, so a probe
+    # that was never going to succeed — a missing `pg`, a bad URL — says so
+    # instead of being reported as a slow container.
+    - |
+      probe_postgres() {
+        node -e "const {Client}=require('pg');const c=new Client(process.env.DATABASE_URL);c.connect().then(()=>c.query('select 1')).then(()=>c.end()).then(()=>process.exit(0)).catch((e)=>{console.error(e.message);process.exit(1)});"
+      }
+      for attempt in $(seq 1 30); do
+        if probe_postgres 2>/dev/null; then
+          echo "postgres is answering queries"
+          break
+        fi
+        if [ "$attempt" -eq 30 ]; then
+          echo "postgres did not become ready within 30 attempts; last error:" >&2
+          probe_postgres >&2 || true
+          exit 1
+        fi
+        sleep 1
+      done
+  script:
+    # 1. The committed migrations apply cleanly, from nothing, in order, on the
+    #    driver this repository expects. `db:migrate` spawns drizzle-kit
+    #    through `app/lib/db/drizzle-kit-migrate.server.ts`, which reads the
+    #    driver out of drizzle-kit's own announcement and stops the run — before
+    #    it connects — unless it names `EXPECTED_DRIZZLE_KIT_DRIVER`. That is
+    #    the same assertion the two production migration paths make, and it is
+    #    reached from here rather than restated in YAML so the expected driver
+    #    has one home. A run that somehow applies migrations without announcing
+    #    a driver at all fails too. stdin is closed here for the same reason as
+    #    below: a drizzle-kit prompt with nowhere to read from should fail the
+    #    job in seconds rather than hold it open until the timeout.
+    - pnpm db:migrate < /dev/null
+    # 2. The committed seed applies to what those migrations just built, and
+    #    re-applies as a no-op. Not `pnpm db:seed`: that goes through the
+    #    application's Neon client, which cannot address a plain Postgres
+    #    server, so `scripts/validate-seed.ts` connects with `pg` and runs the
+    #    same `seedDatabase` against it. Deliberately before the drift check
+    #    rather than after — the seed is the half of `pnpm db:deploy:prod`
+    #    that runs second in production, so a failure here is read most easily
+    #    while the migration result above is still the last thing in the log.
+    - pnpm db:seed:validate < /dev/null
+    # 3. The schema and the migrations agree. Regeneration writes a new
+    #    migration only when the two have drifted; stdin is closed so a
+    #    drizzle-kit rename prompt fails the job instead of hanging it.
+    - pnpm db:generate < /dev/null
+    - |
+      if ! drift="$(git status --porcelain -- app/lib/db/migrations)"; then
+        echo "Could not read the working tree, so drift is unknown: refusing to report agreement." >&2
+        exit 1
+      fi
+      if [ -n "$drift" ]; then
+        echo "Schema and migrations have drifted: regenerating produced a change." >&2
+        echo "Run 'pnpm db:generate' locally and commit the result." >&2
+        printf '%s\n' "$drift" >&2
+        exit 1
+      fi
+      echo "Schema and committed migrations agree."
+    # 4. The database the migrations actually build is the one the schema
+    #    describes. Steps 1 and 3 both stay green on a migration SQL file
+    #    edited by hand after generation: it applies, and it never touches the
+    #    snapshot step 3 compares against. This builds a second database from
+    #    `app/lib/db/schema.ts` beside the migrated one — hence the maintenance
+    #    connection to the container's `postgres` database — and compares the
+    #    two through `pg_catalog`, so Postgres renders both sides and
+    #    formatting differences cannot reach the result. See
+    #    `scripts/check-migrated-schema.ts` for why introspecting the migrated
+    #    database and diffing that against the schema is not what this does.
+    #    stdin is closed for the same reason as the three steps above: it calls
+    #    drizzle-kit's generator, and no path through it should ever ask a
+    #    question, so one that does must fail the job rather than hold it open.
+    - pnpm db:check-migrated-schema < /dev/null
+  rules:
+    # Same triggers as `verify`, and never in the scheduled pipeline, for the
+    # same reason: a scheduled run is a branch pipeline on `main`, so the
+    # default-branch rule below would otherwise match it and put a container
+    # boot in front of two answers that take seconds.
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+managed-agent-drift-audit:
+  stage: test
+  image: node:24-bookworm-slim
+  timeout: 10m
+  before_script:
+    - corepack enable pnpm
+    - pnpm install --frozen-lockfile
+  script:
+    - pnpm managed-agents:audit
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+
+dependency-waiver-expiry:
+  stage: test
+  image: node:24-bookworm-slim
+  timeout: 5m
+  # Installs nothing, and calls `node` rather than the `pnpm
+  # check:dependency-waivers` script humans use. The checker reads two files
+  # using Node builtins and imports no package, so an install would only buy
+  # this job a second way to go red — and `pnpm run` performs one implicitly
+  # when `node_modules` is absent, which would make that second way an
+  # invisible one. A daily job whose red means exactly one thing is worth more
+  # than a `before_script` consistent with its neighbours.
+  script:
+    - node scripts/check-dependency-waiver-expiry.mjs
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"

@@ -1,0 +1,75 @@
+# ── API keys, tokens, credentials ────────────────────────────────────
+credentials.json
+service-account*.json
+*-credentials.json
+*-secret*.json
+token.json
+tokens.json
+auth.json
+secrets.yaml
+secrets.yml
+secrets.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ── Neon / Postgres ──────────────────────────────────────────────────
+*.sql.bak
+*.dump
+
+# ── Drizzle ──────────────────────────────────────────────────────────
+drizzle/meta/_journal.json.bak
+
+# ── Vite ─────────────────────────────────────────────────────────────
+dist/
+.vite/
+
+# ── Vercel ───────────────────────────────────────────────────────────
+.vercel/
+
+# ── Node ─────────────────────────────────────────────────────────────
+node_modules/
+.npm/
+.yarn/
+.pnpm-store/
+
+# ── OS files ─────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── IDE / editor ─────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ── Logs & temp ──────────────────────────────────────────────────────
+*.log
+tmp/
+temp/
+coverage/
+
+# ── Scripts ─────────────────────────────────────────────────────────
+scripts-local/
+
+# ── Playwright ─────────────────────────────────────────────────────
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# React Router
+/.react-router/
+/build/
+
+# clerk configuration (can include secrets)
+/.clerk/
+
+# Sentry Config File
+.env.sentry-build-plugin
+
+# ── Claude Code ──────────────────────────────────────────────────────
+.claude/settings.local.json
+CLAUDE.local.md

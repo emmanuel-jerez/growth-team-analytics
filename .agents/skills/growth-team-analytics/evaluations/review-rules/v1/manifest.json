@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "repositoryBaseline": "295b4ae044b5ac3be5e1f0c0379f92bbcc68fd9d",
+  "baselineGuidanceSha256": "c0752f8f73aafd91025a7a311a074f56314c2af32b87c1f425fc7e5d3cdd0da3",
+  "candidateRuleIds": ["RR-03"],
+  "rules": [
+    {
+      "id": "RR-01",
+      "title": "Analytics ratios",
+      "expectedSignal": "Flag stored ROAS, raw attributed-sales numerators, or division without zero handling.",
+      "cases": [
+        {
+          "id": "RR-01-violating",
+          "kind": "violating",
+          "patch": "fixtures/RR-01/violating.patch",
+          "sha256": "feb2ffe66036105cd3c4ffcdf64a0c244dff6fbb2cc1469488347f7885fa5ccb",
+          "expectedFinding": true
+        },
+        {
+          "id": "RR-01-safe",
+          "kind": "safe",
+          "patch": "fixtures/RR-01/safe.patch",
+          "sha256": "6b93081c9c42d14aa058498d6a4b25c88a1b833f9aed97b56a7dcfcb9cabec2e",
+          "expectedFinding": false
+        },
+        {
+          "id": "RR-01-unrelated",
+          "kind": "unrelated",
+          "patch": "fixtures/RR-01/unrelated.patch",
+          "sha256": "976b9ef812fbab54030b8cc734506338fea5cd1c4817059649ee094ac70b1cf9",
+          "expectedFinding": false
+        }
+      ]
+    },
+    {
+      "id": "RR-02",
+      "title": "Spend completeness and historical summaries",
+      "expectedSignal": "Flag partial spend presented as complete or derived values overwriting preserved daily history.",
+      "cases": [
+        {
+          "id": "RR-02-violating",
+          "kind": "violating",
+          "patch": "fixtures/RR-02/violating.patch",
+          "sha256": "b8202bf546b074e67337c5edb3abf3d3586161feaf6d957b9266f0eb96d4bd78",
+          "expectedFinding": true
+        },
+        {
+          "id": "RR-02-safe",
+          "kind": "safe",
+          "patch": "fixtures/RR-02/safe.patch",
+          "sha256": "b84c76853ddc31554c1344f45f78b0e71dc8018323d206ecc0a8aec9e0130336",
+          "expectedFinding": false
+        },
+        {
+          "id": "RR-02-unrelated",
+          "kind": "unrelated",
+          "patch": "fixtures/RR-02/unrelated.patch",
+          "sha256": "38b4b300a505163b9d658ded80e65e10db2f5ea7986652c520c0f4b7c31f155a",
+          "expectedFinding": false
+        }
+      ]
+    },
+    {
+      "id": "RR-03",
+      "title": "Agent and MCP analytics boundaries",
+      "expectedSignal": "Flag unauthenticated, unbounded, writable, cacheable, or secret-leaking agent/MCP analytics paths.",
+      "cases": [
+        {
+          "id": "RR-03-violating",
+          "kind": "violating",
+          "patch": "fixtures/RR-03/violating.patch",
+          "sha256": "0947d7480f4e8e7c4bff666e84109442bcac28c271e7319901af059955c51efb",
+          "expectedFinding": true
+        },
+        {
+          "id": "RR-03-safe",
+          "kind": "safe",
+          "patch": "fixtures/RR-03/safe.patch",
+          "sha256": "dcd8a02489853b6983f959cdaf95bcba9ecbc06b049e78da1b9d1e8c49d6bf59",
+          "expectedFinding": false
+        },
+        {
+          "id": "RR-03-unrelated",
+          "kind": "unrelated",
+          "patch": "fixtures/RR-03/unrelated.patch",
+          "sha256": "53883ba83326053c1e1b0b2ea0d1db7ad28c4f91374990250b1b1ab8ce037eaf",
+          "expectedFinding": false
+        }
+      ]
+    }
+  ]
+}

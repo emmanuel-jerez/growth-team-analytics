@@ -1,0 +1,3819 @@
+{
+  "id": "fc1205c2-178d-43e0-b289-478b6724b787",
+  "prevId": "9e4b7bd0-e5ff-4a87-a578-e14fdad1063f",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.channel_targets": {
+      "name": "channel_targets",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "channel_slug": {
+          "name": "channel_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "country_code": {
+          "name": "country_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "product_slug": {
+          "name": "product_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "effective_from": {
+          "name": "effective_from",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "roas_target": {
+          "name": "roas_target",
+          "type": "numeric(8, 4)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "notes": {
+          "name": "notes",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "idx_channel_targets_lookup": {
+          "name": "idx_channel_targets_lookup",
+          "columns": [
+            {
+              "expression": "channel_slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "country_code",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "product_slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "effective_from",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "channel_targets_channel_slug_channels_slug_fk": {
+          "name": "channel_targets_channel_slug_channels_slug_fk",
+          "tableFrom": "channel_targets",
+          "tableTo": "channels",
+          "columnsFrom": ["channel_slug"],
+          "columnsTo": ["slug"],
+          "onDelete": "no action",
+          "onUpdate": "cascade"
+        },
+        "channel_targets_country_code_countries_code_fk": {
+          "name": "channel_targets_country_code_countries_code_fk",
+          "tableFrom": "channel_targets",
+          "tableTo": "countries",
+          "columnsFrom": ["country_code"],
+          "columnsTo": ["code"],
+          "onDelete": "no action",
+          "onUpdate": "cascade"
+        },
+        "channel_targets_product_slug_products_slug_fk": {
+          "name": "channel_targets_product_slug_products_slug_fk",
+          "tableFrom": "channel_targets",
+          "tableTo": "products",
+          "columnsFrom": ["product_slug"],
+          "columnsTo": ["slug"],
+          "onDelete": "no action",
+          "onUpdate": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "uq_channel_targets_natural": {
+          "name": "uq_channel_targets_natural",
+          "nullsNotDistinct": true,
+          "columns": [
+            "channel_slug",
+            "country_code",
+            "product_slug",
+            "effective_from"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.channels": {
+      "name": "channels",
+      "schema": "",
+      "columns": {
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "display_name": {
+          "name": "display_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.countries": {
+      "name": "countries",
+      "schema": "",
+      "columns": {
+        "code": {
+          "name": "code",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "display_name": {
+          "name": "display_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.cro_split_test_members": {
+      "name": "cro_split_test_members",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "test_id": {
+          "name": "test_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "role": {
+          "name": "role",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "destination_url": {
+          "name": "destination_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "amazon_attribution_campaign_name": {
+          "name": "amazon_attribution_campaign_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "amazon_attribution_ad_group_name": {
+          "name": "amazon_attribution_ad_group_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "amazon_attribution_key": {
+          "name": "amazon_attribution_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "canonical_ad_group_key": {
+          "name": "canonical_ad_group_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "split_percentage": {
+          "name": "split_percentage",
+          "type": "numeric(5, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "notes": {
+          "name": "notes",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "idx_cro_split_test_members_test": {
+          "name": "idx_cro_split_test_members_test",
+          "columns": [
+            {
+              "expression": "test_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "idx_cro_split_test_members_attribution_key": {
+          "name": "idx_cro_split_test_members_attribution_key",
+          "columns": [
+            {
+              "expression": "amazon_attribution_key",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "idx_cro_split_test_members_canonical_ad_group": {
+          "name": "idx_cro_split_test_members_canonical_ad_group",
+          "columns": [
+            {
+              "expression": "canonical_ad_group_key",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "cro_split_test_members_test_id_cro_split_tests_id_fk": {
+          "name": "cro_split_test_members_test_id_cro_split_tests_id_fk",
+          "tableFrom": "cro_split_test_members",
+          "tableTo": "cro_split_tests",
+          "columnsFrom": ["test_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "uq_cro_split_test_members_test_destination_url": {
+          "name": "uq_cro_split_test_members_test_destination_url",
+          "nullsNotDistinct": false,
+          "columns": ["test_id", "destination_url"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "cro_split_test_members_role_check": {
+          "name": "cro_split_test_members_role_check",
+          "value": "\"cro_split_test_members\".\"role\" IN ('control', 'variant')"
+        },
+        "cro_split_test_members_split_percentage_check": {
+          "name": "cro_split_test_members_split_percentage_check",
+          "value": "\"cro_split_test_members\".\"split_percentage\" IS NULL OR (\"cro_split_test_members\".\"split_percentage\" >= 0 AND \"cro_split_test_members\".\"split_percentage\" <= 100)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.cro_split_test_snapshots": {
+      "name": "cro_split_test_snapshots",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "test_id": {
+          "name": "test_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "test_version": {
+          "name": "test_version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "operation": {
+          "name": "operation",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "snapshot": {
+          "name": "snapshot",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "actor_clerk_user_id": {
+          "name": "actor_clerk_user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "actor_email": {
+          "name": "actor_email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "reason": {
+          "name": "reason",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "idx_cro_split_test_snapshots_test": {
+          "name": "idx_cro_split_test_snapshots_test",
+          "columns": [
+            {
+              "expression": "test_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "cro_split_test_snapshots_test_id_cro_split_tests_id_fk": {
+          "name": "cro_split_test_snapshots_test_id_cro_split_tests_id_fk",
+          "tableFrom": "cro_split_test_snapshots",
+          "tableTo": "cro_split_tests",
+          "columnsFrom": ["test_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "cro_split_test_snapshots_operation_check": {
+          "name": "cro_split_test_snapshots_operation_check",
+          "value": "\"cro_split_test_snapshots\".\"operation\" IN ('create', 'update', 'archive', 'restore', 'choose_winner')"
+        },
+        "cro_split_test_snapshots_version_check": {
+          "name": "cro_split_test_snapshots_version_check",
+          "value": "\"cro_split_test_snapshots\".\"test_version\" >= 1"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.cro_split_tests": {
+      "name": "cro_split_tests",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "product_slug": {
+          "name": "product_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "channel_slug": {
+          "name": "channel_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "control_url": {
+          "name": "control_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "starts_on": {
+          "name": "starts_on",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ends_on": {
+          "name": "ends_on",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "split_notes": {
+          "name": "split_notes",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "notes": {
+          "name": "notes",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'draft'"
+        },
+        "winner_member_id": {
+          "name": "winner_member_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "winner_effective_date": {
+          "name": "winner_effective_date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "winner_chosen_at": {
+          "name": "winner_chosen_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "winner_chosen_by_clerk_user_id": {
+          "name": "winner_chosen_by_clerk_user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "winner_chosen_by_email": {
+          "name": "winner_chosen_by_email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_by_clerk_user_id": {
+          "name": "created_by_clerk_user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "updated_by_clerk_user_id": {
+          "name": "updated_by_clerk_user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_by_email": {
+          "name": "created_by_email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "updated_by_email": {
+          "name": "updated_by_email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "idx_cro_split_tests_channel_dates": {
+          "name": "idx_cro_split_tests_channel_dates",
+          "columns": [
+            {
+              "expression": "channel_slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "starts_on",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "ends_on",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "idx_cro_split_tests_product": {
+          "name": "idx_cro_split_tests_product",
+          "columns": [
+            {
+              "expression": "product_slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "idx_cro_split_tests_control_url": {
+          "name": "idx_cro_split_tests_control_url",
+          "columns": [
+            {
+              "expression": "control_url",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "idx_cro_split_tests_status": {
+          "name": "idx_cro_split_tests_status",
+          "columns": [
+            {
+              "expression": "status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "cro_split_tests_product_slug_products_slug_fk": {
+          "name": "cro_split_tests_product_slug_products_slug_fk",
+          "tableFrom": "cro_split_tests",
+          "tableTo": "products",
+          "columnsFrom": ["product_slug"],
+          "columnsTo": ["slug"],
+          "onDelete": "no action",
+          "onUpdate": "cascade"
+        },
+        "cro_split_tests_channel_slug_channels_slug_fk": {
+          "name": "cro_split_tests_channel_slug_channels_slug_fk",
+          "tableFrom": "cro_split_tests",
+          "tableTo": "channels",
+          "columnsFrom": ["channel_slug"],
+          "columnsTo": ["slug"],
+          "onDelete": "no action",
+          "onUpdate": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "cro_split_tests_status_check": {
+          "name": "cro_split_tests_status_check",
+          "value": "\"cro_split_tests\".\"status\" IN ('draft', 'active', 'completed', 'archived')"
+        },
+        "cro_split_tests_date_range_check": {
+          "name": "cro_split_tests_date_range_check",
+          "value": "\"cro_split_tests\".\"ends_on\" IS NULL OR \"cro_split_tests\".\"ends_on\" >= \"cro_split_tests\".\"starts_on\""
+        },
+        "cro_split_tests_winner_complete_check": {
+          "name": "cro_split_tests_winner_complete_check",
+          "value": "(\n        \"cro_split_tests\".\"winner_member_id\" IS NULL\n        AND \"cro_split_tests\".\"winner_effective_date\" IS NULL\n        AND \"cro_split_tests\".\"winner_chosen_at\" IS NULL\n      ) OR (\n        \"cro_split_tests\".\"winner_member_id\" IS NOT NULL\n        AND \"cro_split_tests\".\"winner_effective_date\" IS NOT NULL\n        AND \"cro_split_tests\".\"winner_chosen_at\" IS NOT NULL\n      )"
+        },
+        "cro_split_tests_version_check": {
+          "name": "cro_split_tests_version_check",
+          "value": "\"cro_split_tests\".\"version\" >= 1"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.daily_ad_group_performance": {
+      "name": "daily_ad_group_performance",
+      "schema": "",
+      "columns": {
+        "date": {
+          "name": "date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "channel_slug": {
+          "name": "channel_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "canonical_ad_group_key": {
+          "name": "canonical_ad_group_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ad_spend": {
+          "name": "ad_spend",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "impressions": {
+          "name": "impressions",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "clicks": {
+          "name": "clicks",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "idx_daily_ad_group_performance_channel_date": {
+          "name": "idx_daily_ad_group_performance_channel_date",
+          "columns": [
+            {
+              "expression": "channel_slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "date",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "idx_daily_ad_group_performance_ad_group": {
+          "name": "idx_daily_ad_group_performance_ad_group",
+          "columns": [
+            {
+              "expression": "canonical_ad_group_key",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "daily_ad_group_performance_channel_slug_channels_slug_fk": {
+          "name": "daily_ad_group_performance_channel_slug_channels_slug_fk",
+          "tableFrom": "daily_ad_group_performance",
+          "tableTo": "channels",
+          "columnsFrom": ["channel_slug"],
+          "columnsTo": ["slug"],
+          "onDelete": "no action",
+          "onUpdate": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {
+        "daily_ad_group_performance_date_channel_slug_canonical_ad_group_key_pk": {
+          "name": "daily_ad_group_performance_date_channel_slug_canonical_ad_group_key_pk",
+          "columns": ["date", "channel_slug", "canonical_ad_group_key"]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.daily_ad_performance": {
+      "name": "daily_ad_performance",
+      "schema": "",
+      "columns": {
+        "date": {
+          "name": "date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "channel_slug": {
+          "name": "channel_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "country_code": {
+          "name": "country_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "product_slug": {
+          "name": "product_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ad_spend": {
+          "name": "ad_spend",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ad_revenue": {
+          "name": "ad_revenue",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "impressions": {
+          "name": "impressions",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "clicks": {
+          "name": "clicks",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "notes": {
+          "name": "notes",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "idx_daily_ad_performance_channel": {
+          "name": "idx_daily_ad_performance_channel",
+          "columns": [
+            {
+              "expression": "channel_slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "idx_daily_ad_performance_product": {
+          "name": "idx_daily_ad_performance_product",
+          "columns": [
+            {
+              "expression": "product_slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "idx_daily_ad_performance_country": {
+          "name": "idx_daily_ad_performance_country",
+          "columns": [
+            {
+              "expression": "country_code",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "daily_ad_performance_channel_slug_channels_slug_fk": {
+          "name": "daily_ad_performance_channel_slug_channels_slug_fk",
+          "tableFrom": "daily_ad_performance",
+          "tableTo": "channels",
+          "columnsFrom": ["channel_slug"],
+          "columnsTo": ["slug"],
+          "onDelete": "no action",
+          "onUpdate": "cascade"
+        },
+        "daily_ad_performance_country_code_countries_code_fk": {
+          "name": "daily_ad_performance_country_code_countries_code_fk",
+          "tableFrom": "daily_ad_performance",
+          "tableTo": "countries",
+          "columnsFrom": ["country_code"],
+          "columnsTo": ["code"],
+          "onDelete": "no action",
+          "onUpdate": "cascade"
+        },
+        "daily_ad_performance_product_slug_products_slug_fk": {
+          "name": "daily_ad_performance_product_slug_products_slug_fk",
+          "tableFrom": "daily_ad_performance",
+          "tableTo": "products",
+          "columnsFrom": ["product_slug"],
+          "columnsTo": ["slug"],
+          "onDelete": "no action",
+          "onUpdate": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {
+        "daily_ad_performance_date_channel_slug_country_code_product_slug_pk": {
+          "name": "daily_ad_performance_date_channel_slug_country_code_product_slug_pk",
+          "columns": ["date", "channel_slug", "country_code", "product_slug"]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.daily_attribution_performance": {
+      "name": "daily_attribution_performance",
+      "schema": "",
+      "columns": {
+        "date": {
+          "name": "date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "campaign_id": {
+          "name": "campaign_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ad_group_id": {
+          "name": "ad_group_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "canonical_ad_group_key": {
+          "name": "canonical_ad_group_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "publisher": {
+          "name": "publisher",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "campaign_name": {
+          "name": "campaign_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ad_group_name": {
+          "name": "ad_group_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "channel_slug": {
+          "name": "channel_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "country_code": {
+          "name": "country_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "product_slug": {
+          "name": "product_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "click_throughs": {
+          "name": "click_throughs",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "detail_page_views": {
+          "name": "detail_page_views",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "add_to_carts": {
+          "name": "add_to_carts",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "purchases": {
+          "name": "purchases",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "units_sold": {
+          "name": "units_sold",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "attributed_sales": {
+          "name": "attributed_sales",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "total_attributed_sales": {
+          "name": "total_attributed_sales",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "brb_bonus_amount": {
+          "name": "brb_bonus_amount",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "idx_attribution_canonical_ad_group_key": {
+          "name": "idx_attribution_canonical_ad_group_key",
+          "columns": [
+            {
+              "expression": "canonical_ad_group_key",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "idx_attribution_ad_group_name": {
+          "name": "idx_attribution_ad_group_name",
+          "columns": [
+            {
+              "expression": "ad_group_name",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "idx_attribution_campaign_id": {
+          "name": "idx_attribution_campaign_id",
+          "columns": [
+            {
+              "expression": "campaign_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "idx_attribution_reporting_bucket": {
+          "name": "idx_attribution_reporting_bucket",
+          "columns": [
+            {
+              "expression": "channel_slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "country_code",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "product_slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "date",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "idx_attribution_ad_group_reporting_bucket": {
+          "name": "idx_attribution_ad_group_reporting_bucket",
+          "columns": [
+            {
+              "expression": "channel_slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "country_code",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "product_slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "date",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "canonical_ad_group_key",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "daily_attribution_performance_channel_slug_channels_slug_fk": {
+          "name": "daily_attribution_performance_channel_slug_channels_slug_fk",
+          "tableFrom": "daily_attribution_performance",
+          "tableTo": "channels",
+          "columnsFrom": ["channel_slug"],
+          "columnsTo": ["slug"],
+          "onDelete": "no action",
+          "onUpdate": "cascade"
+        },
+        "daily_attribution_performance_country_code_countries_code_fk": {
+          "name": "daily_attribution_performance_country_code_countries_code_fk",
+          "tableFrom": "daily_attribution_performance",
+          "tableTo": "countries",
+          "columnsFrom": ["country_code"],
+          "columnsTo": ["code"],
+          "onDelete": "no action",
+          "onUpdate": "cascade"
+        },
+        "daily_attribution_performance_product_slug_products_slug_fk": {
+          "name": "daily_attribution_performance_product_slug_products_slug_fk",
+          "tableFrom": "daily_attribution_performance",
+          "tableTo": "products",
+          "columnsFrom": ["product_slug"],
+          "columnsTo": ["slug"],
+          "onDelete": "no action",
+          "onUpdate": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {
+        "daily_attribution_performance_date_canonical_ad_group_key_publisher_pk": {
+          "name": "daily_attribution_performance_date_canonical_ad_group_key_publisher_pk",
+          "columns": ["date", "canonical_ad_group_key", "publisher"]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.daily_product_revenue": {
+      "name": "daily_product_revenue",
+      "schema": "",
+      "columns": {
+        "date": {
+          "name": "date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "product_slug": {
+          "name": "product_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "revenue": {
+          "name": "revenue",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "notes": {
+          "name": "notes",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "idx_daily_product_revenue_product": {
+          "name": "idx_daily_product_revenue_product",
+          "columns": [
+            {
+              "expression": "product_slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "daily_product_revenue_product_slug_products_slug_fk": {
+          "name": "daily_product_revenue_product_slug_products_slug_fk",
+          "tableFrom": "daily_product_revenue",
+          "tableTo": "products",
+          "columnsFrom": ["product_slug"],
+          "columnsTo": ["slug"],
+          "onDelete": "no action",
+          "onUpdate": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {
+        "daily_product_revenue_date_product_slug_pk": {
+          "name": "daily_product_revenue_date_product_slug_pk",
+          "columns": ["date", "product_slug"]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.daily_summary": {
+      "name": "daily_summary",
+      "schema": "",
+      "columns": {
+        "date": {
+          "name": "date",
+          "type": "date",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "day_of_week": {
+          "name": "day_of_week",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "total_ad_spend": {
+          "name": "total_ad_spend",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "total_amazon_revenue": {
+          "name": "total_amazon_revenue",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "asin_diff_vs_overall": {
+          "name": "asin_diff_vs_overall",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "mer": {
+          "name": "mer",
+          "type": "numeric(8, 4)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "contribution_margin": {
+          "name": "contribution_margin",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "notes": {
+          "name": "notes",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.daily_unit_demand_forecasts": {
+      "name": "daily_unit_demand_forecasts",
+      "schema": "",
+      "columns": {
+        "date": {
+          "name": "date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "product_slug": {
+          "name": "product_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sales_channel_slug": {
+          "name": "sales_channel_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "forecasted_units": {
+          "name": "forecasted_units",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_by_clerk_user_id": {
+          "name": "updated_by_clerk_user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_by_email": {
+          "name": "updated_by_email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "idx_daily_unit_demand_forecasts_product": {
+          "name": "idx_daily_unit_demand_forecasts_product",
+          "columns": [
+            {
+              "expression": "product_slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "idx_daily_unit_demand_forecasts_channel_date": {
+          "name": "idx_daily_unit_demand_forecasts_channel_date",
+          "columns": [
+            {
+              "expression": "sales_channel_slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "date",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "daily_unit_demand_forecasts_product_slug_products_slug_fk": {
+          "name": "daily_unit_demand_forecasts_product_slug_products_slug_fk",
+          "tableFrom": "daily_unit_demand_forecasts",
+          "tableTo": "products",
+          "columnsFrom": ["product_slug"],
+          "columnsTo": ["slug"],
+          "onDelete": "no action",
+          "onUpdate": "cascade"
+        },
+        "daily_unit_demand_forecasts_sales_channel_slug_sales_channels_slug_fk": {
+          "name": "daily_unit_demand_forecasts_sales_channel_slug_sales_channels_slug_fk",
+          "tableFrom": "daily_unit_demand_forecasts",
+          "tableTo": "sales_channels",
+          "columnsFrom": ["sales_channel_slug"],
+          "columnsTo": ["slug"],
+          "onDelete": "no action",
+          "onUpdate": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {
+        "daily_unit_demand_forecasts_date_product_slug_sales_channel_slug_pk": {
+          "name": "daily_unit_demand_forecasts_date_product_slug_sales_channel_slug_pk",
+          "columns": ["date", "product_slug", "sales_channel_slug"]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "daily_unit_demand_forecasts_units_check": {
+          "name": "daily_unit_demand_forecasts_units_check",
+          "value": "\"daily_unit_demand_forecasts\".\"forecasted_units\" >= 0"
+        },
+        "daily_unit_demand_forecasts_units_int_range_check": {
+          "name": "daily_unit_demand_forecasts_units_int_range_check",
+          "value": "\"daily_unit_demand_forecasts\".\"forecasted_units\" <= 2147483647"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.daily_unit_sales": {
+      "name": "daily_unit_sales",
+      "schema": "",
+      "columns": {
+        "date": {
+          "name": "date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "product_slug": {
+          "name": "product_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sales_channel_slug": {
+          "name": "sales_channel_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "units_sold": {
+          "name": "units_sold",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source": {
+          "name": "source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "idx_daily_unit_sales_product": {
+          "name": "idx_daily_unit_sales_product",
+          "columns": [
+            {
+              "expression": "product_slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "idx_daily_unit_sales_channel_date": {
+          "name": "idx_daily_unit_sales_channel_date",
+          "columns": [
+            {
+              "expression": "sales_channel_slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "date",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "daily_unit_sales_product_slug_products_slug_fk": {
+          "name": "daily_unit_sales_product_slug_products_slug_fk",
+          "tableFrom": "daily_unit_sales",
+          "tableTo": "products",
+          "columnsFrom": ["product_slug"],
+          "columnsTo": ["slug"],
+          "onDelete": "no action",
+          "onUpdate": "cascade"
+        },
+        "daily_unit_sales_sales_channel_slug_sales_channels_slug_fk": {
+          "name": "daily_unit_sales_sales_channel_slug_sales_channels_slug_fk",
+          "tableFrom": "daily_unit_sales",
+          "tableTo": "sales_channels",
+          "columnsFrom": ["sales_channel_slug"],
+          "columnsTo": ["slug"],
+          "onDelete": "no action",
+          "onUpdate": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {
+        "daily_unit_sales_date_product_slug_sales_channel_slug_pk": {
+          "name": "daily_unit_sales_date_product_slug_sales_channel_slug_pk",
+          "columns": ["date", "product_slug", "sales_channel_slug"]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "daily_unit_sales_units_sold_check": {
+          "name": "daily_unit_sales_units_sold_check",
+          "value": "\"daily_unit_sales\".\"units_sold\" >= 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.destination_url_mapping_snapshots": {
+      "name": "destination_url_mapping_snapshots",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "mapping_id": {
+          "name": "mapping_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "mapping_version": {
+          "name": "mapping_version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "operation": {
+          "name": "operation",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "snapshot": {
+          "name": "snapshot",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "actor_clerk_user_id": {
+          "name": "actor_clerk_user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "actor_email": {
+          "name": "actor_email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "reason": {
+          "name": "reason",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "idx_destination_url_mapping_snapshots_mapping": {
+          "name": "idx_destination_url_mapping_snapshots_mapping",
+          "columns": [
+            {
+              "expression": "mapping_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "destination_url_mapping_snapshots_mapping_id_destination_url_mappings_id_fk": {
+          "name": "destination_url_mapping_snapshots_mapping_id_destination_url_mappings_id_fk",
+          "tableFrom": "destination_url_mapping_snapshots",
+          "tableTo": "destination_url_mappings",
+          "columnsFrom": ["mapping_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "destination_url_mapping_snapshots_operation_check": {
+          "name": "destination_url_mapping_snapshots_operation_check",
+          "value": "\"destination_url_mapping_snapshots\".\"operation\" IN ('create', 'update', 'disable', 'restore', 'delete')"
+        },
+        "destination_url_mapping_snapshots_version_check": {
+          "name": "destination_url_mapping_snapshots_version_check",
+          "value": "\"destination_url_mapping_snapshots\".\"mapping_version\" >= 1"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.destination_url_mappings": {
+      "name": "destination_url_mappings",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "destination_url": {
+          "name": "destination_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "channel_slug": {
+          "name": "channel_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "country_code": {
+          "name": "country_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "product_slug": {
+          "name": "product_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "label": {
+          "name": "label",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "notes": {
+          "name": "notes",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'active'"
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "created_by_clerk_user_id": {
+          "name": "created_by_clerk_user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "updated_by_clerk_user_id": {
+          "name": "updated_by_clerk_user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_by_email": {
+          "name": "created_by_email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "updated_by_email": {
+          "name": "updated_by_email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "idx_destination_url_mappings_bucket": {
+          "name": "idx_destination_url_mappings_bucket",
+          "columns": [
+            {
+              "expression": "channel_slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "country_code",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "product_slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "idx_destination_url_mappings_status": {
+          "name": "idx_destination_url_mappings_status",
+          "columns": [
+            {
+              "expression": "status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "destination_url_mappings_channel_slug_channels_slug_fk": {
+          "name": "destination_url_mappings_channel_slug_channels_slug_fk",
+          "tableFrom": "destination_url_mappings",
+          "tableTo": "channels",
+          "columnsFrom": ["channel_slug"],
+          "columnsTo": ["slug"],
+          "onDelete": "no action",
+          "onUpdate": "cascade"
+        },
+        "destination_url_mappings_country_code_countries_code_fk": {
+          "name": "destination_url_mappings_country_code_countries_code_fk",
+          "tableFrom": "destination_url_mappings",
+          "tableTo": "countries",
+          "columnsFrom": ["country_code"],
+          "columnsTo": ["code"],
+          "onDelete": "no action",
+          "onUpdate": "cascade"
+        },
+        "destination_url_mappings_product_slug_products_slug_fk": {
+          "name": "destination_url_mappings_product_slug_products_slug_fk",
+          "tableFrom": "destination_url_mappings",
+          "tableTo": "products",
+          "columnsFrom": ["product_slug"],
+          "columnsTo": ["slug"],
+          "onDelete": "no action",
+          "onUpdate": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "uq_destination_url_mappings_destination_url": {
+          "name": "uq_destination_url_mappings_destination_url",
+          "nullsNotDistinct": false,
+          "columns": ["destination_url"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "destination_url_mappings_status_check": {
+          "name": "destination_url_mappings_status_check",
+          "value": "\"destination_url_mappings\".\"status\" IN ('active', 'disabled')"
+        },
+        "destination_url_mappings_version_check": {
+          "name": "destination_url_mappings_version_check",
+          "value": "\"destination_url_mappings\".\"version\" >= 1"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.ingest_runs": {
+      "name": "ingest_runs",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "source": {
+          "name": "source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "window_start": {
+          "name": "window_start",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "window_end": {
+          "name": "window_end",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "started_at": {
+          "name": "started_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "finished_at": {
+          "name": "finished_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "rows_written": {
+          "name": "rows_written",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "error_message": {
+          "name": "error_message",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "source_as_of": {
+          "name": "source_as_of",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "idx_ingest_runs_source_started": {
+          "name": "idx_ingest_runs_source_started",
+          "columns": [
+            {
+              "expression": "source",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "started_at",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "ingest_runs_status_check": {
+          "name": "ingest_runs_status_check",
+          "value": "\"ingest_runs\".\"status\" IN ('running', 'succeeded', 'failed', 'partial')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.intelligems_experience_snapshots": {
+      "name": "intelligems_experience_snapshots",
+      "schema": "",
+      "columns": {
+        "experience_id": {
+          "name": "experience_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "type": {
+          "name": "type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "category": {
+          "name": "category",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "started_at": {
+          "name": "started_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "paused_at": {
+          "name": "paused_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ended_at": {
+          "name": "ended_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "last_updated_at": {
+          "name": "last_updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "fetched_at": {
+          "name": "fetched_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "raw_payload": {
+          "name": "raw_payload",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sync_status": {
+          "name": "sync_status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'synced'"
+        },
+        "sync_error_message": {
+          "name": "sync_error_message",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "last_ingest_run_id": {
+          "name": "last_ingest_run_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "idx_intelligems_exp_status_updated": {
+          "name": "idx_intelligems_exp_status_updated",
+          "columns": [
+            {
+              "expression": "status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "last_updated_at",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "idx_intelligems_exp_ingest_run": {
+          "name": "idx_intelligems_exp_ingest_run",
+          "columns": [
+            {
+              "expression": "last_ingest_run_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "intelligems_experience_snapshots_last_ingest_run_id_ingest_runs_id_fk": {
+          "name": "intelligems_experience_snapshots_last_ingest_run_id_ingest_runs_id_fk",
+          "tableFrom": "intelligems_experience_snapshots",
+          "tableTo": "ingest_runs",
+          "columnsFrom": ["last_ingest_run_id"],
+          "columnsTo": ["id"],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "intelligems_exp_category_check": {
+          "name": "intelligems_exp_category_check",
+          "value": "\"intelligems_experience_snapshots\".\"category\" IN ('experiment', 'personalization')"
+        },
+        "intelligems_exp_status_check": {
+          "name": "intelligems_exp_status_check",
+          "value": "\"intelligems_experience_snapshots\".\"status\" IN ('pending', 'started', 'ended', 'paused')"
+        },
+        "intelligems_exp_sync_status_check": {
+          "name": "intelligems_exp_sync_status_check",
+          "value": "\"intelligems_experience_snapshots\".\"sync_status\" IN ('synced', 'skipped', 'failed_validation')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.intelligems_split_url_members": {
+      "name": "intelligems_split_url_members",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "experience_id": {
+          "name": "experience_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "variation_id": {
+          "name": "variation_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "redirect_id": {
+          "name": "redirect_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "variation_name": {
+          "name": "variation_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "is_control": {
+          "name": "is_control",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "split_percentage": {
+          "name": "split_percentage",
+          "type": "numeric(5, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "display_order": {
+          "name": "display_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "redirect_group": {
+          "name": "redirect_group",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "origin_url": {
+          "name": "origin_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "destination_url": {
+          "name": "destination_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "query_params": {
+          "name": "query_params",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'[]'::jsonb"
+        },
+        "redirect_type": {
+          "name": "redirect_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "filter_type": {
+          "name": "filter_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "redirect_once": {
+          "name": "redirect_once",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "skip": {
+          "name": "skip",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "normalized_origin_url": {
+          "name": "normalized_origin_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "normalized_destination_url": {
+          "name": "normalized_destination_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "fetched_at": {
+          "name": "fetched_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "ingest_run_id": {
+          "name": "ingest_run_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "idx_intelligems_split_members_experience": {
+          "name": "idx_intelligems_split_members_experience",
+          "columns": [
+            {
+              "expression": "experience_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "idx_intelligems_split_members_destination": {
+          "name": "idx_intelligems_split_members_destination",
+          "columns": [
+            {
+              "expression": "destination_url",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "idx_intelligems_split_members_ingest_run": {
+          "name": "idx_intelligems_split_members_ingest_run",
+          "columns": [
+            {
+              "expression": "ingest_run_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "intelligems_split_url_members_experience_id_intelligems_experience_snapshots_experience_id_fk": {
+          "name": "intelligems_split_url_members_experience_id_intelligems_experience_snapshots_experience_id_fk",
+          "tableFrom": "intelligems_split_url_members",
+          "tableTo": "intelligems_experience_snapshots",
+          "columnsFrom": ["experience_id"],
+          "columnsTo": ["experience_id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "intelligems_split_url_members_ingest_run_id_ingest_runs_id_fk": {
+          "name": "intelligems_split_url_members_ingest_run_id_ingest_runs_id_fk",
+          "tableFrom": "intelligems_split_url_members",
+          "tableTo": "ingest_runs",
+          "columnsFrom": ["ingest_run_id"],
+          "columnsTo": ["id"],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "uq_intelligems_split_member_redirect": {
+          "name": "uq_intelligems_split_member_redirect",
+          "nullsNotDistinct": false,
+          "columns": ["experience_id", "variation_id", "redirect_id"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "intelligems_split_pct_check": {
+          "name": "intelligems_split_pct_check",
+          "value": "\"intelligems_split_url_members\".\"split_percentage\" IS NULL OR (\"intelligems_split_url_members\".\"split_percentage\" >= 0 AND \"intelligems_split_url_members\".\"split_percentage\" <= 100)"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.meta_ad_creative_url_cache": {
+      "name": "meta_ad_creative_url_cache",
+      "schema": "",
+      "columns": {
+        "ad_id": {
+          "name": "ad_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "creatives": {
+          "name": "creatives",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "fetched_at": {
+          "name": "fetched_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "idx_meta_ad_creative_url_cache_fetched_at": {
+          "name": "idx_meta_ad_creative_url_cache_fetched_at",
+          "columns": [
+            {
+              "expression": "fetched_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.meta_ad_group_url_mappings": {
+      "name": "meta_ad_group_url_mappings",
+      "schema": "",
+      "columns": {
+        "channel_slug": {
+          "name": "channel_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "destination_url": {
+          "name": "destination_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "effective_from": {
+          "name": "effective_from",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'2020-01-01'"
+        },
+        "campaign_name": {
+          "name": "campaign_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ad_group_name": {
+          "name": "ad_group_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "canonical_ad_group_key": {
+          "name": "canonical_ad_group_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "product_slug": {
+          "name": "product_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "country_code": {
+          "name": "country_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "label": {
+          "name": "label",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "unique_url_id": {
+          "name": "unique_url_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "idx_meta_ad_group_url_mappings_url_effective": {
+          "name": "idx_meta_ad_group_url_mappings_url_effective",
+          "columns": [
+            {
+              "expression": "destination_url",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "effective_from",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "idx_meta_ad_group_url_mappings_ad_group": {
+          "name": "idx_meta_ad_group_url_mappings_ad_group",
+          "columns": [
+            {
+              "expression": "canonical_ad_group_key",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "idx_meta_ad_group_url_mappings_bucket": {
+          "name": "idx_meta_ad_group_url_mappings_bucket",
+          "columns": [
+            {
+              "expression": "channel_slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "country_code",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "product_slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "meta_ad_group_url_mappings_channel_slug_channels_slug_fk": {
+          "name": "meta_ad_group_url_mappings_channel_slug_channels_slug_fk",
+          "tableFrom": "meta_ad_group_url_mappings",
+          "tableTo": "channels",
+          "columnsFrom": ["channel_slug"],
+          "columnsTo": ["slug"],
+          "onDelete": "no action",
+          "onUpdate": "cascade"
+        },
+        "meta_ad_group_url_mappings_product_slug_products_slug_fk": {
+          "name": "meta_ad_group_url_mappings_product_slug_products_slug_fk",
+          "tableFrom": "meta_ad_group_url_mappings",
+          "tableTo": "products",
+          "columnsFrom": ["product_slug"],
+          "columnsTo": ["slug"],
+          "onDelete": "no action",
+          "onUpdate": "cascade"
+        },
+        "meta_ad_group_url_mappings_country_code_countries_code_fk": {
+          "name": "meta_ad_group_url_mappings_country_code_countries_code_fk",
+          "tableFrom": "meta_ad_group_url_mappings",
+          "tableTo": "countries",
+          "columnsFrom": ["country_code"],
+          "columnsTo": ["code"],
+          "onDelete": "no action",
+          "onUpdate": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {
+        "meta_ad_group_url_mappings_pk": {
+          "name": "meta_ad_group_url_mappings_pk",
+          "columns": ["channel_slug", "destination_url", "effective_from"]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.meta_url_mapping_exceptions": {
+      "name": "meta_url_mapping_exceptions",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'active'"
+        },
+        "resolution_type": {
+          "name": "resolution_type",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "normalized_destination_url": {
+          "name": "normalized_destination_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "campaign_name": {
+          "name": "campaign_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ad_set_name": {
+          "name": "ad_set_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ad_id": {
+          "name": "ad_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "starts_on": {
+          "name": "starts_on",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ends_on": {
+          "name": "ends_on",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "override_product_slug": {
+          "name": "override_product_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "override_canonical_ad_group_key": {
+          "name": "override_canonical_ad_group_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "reason": {
+          "name": "reason",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_by_clerk_user_id": {
+          "name": "created_by_clerk_user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_by_email": {
+          "name": "created_by_email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_by_clerk_user_id": {
+          "name": "updated_by_clerk_user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_by_email": {
+          "name": "updated_by_email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "archived_by_clerk_user_id": {
+          "name": "archived_by_clerk_user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "archived_by_email": {
+          "name": "archived_by_email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "archived_at": {
+          "name": "archived_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "idx_meta_url_mapping_exceptions_active_window": {
+          "name": "idx_meta_url_mapping_exceptions_active_window",
+          "columns": [
+            {
+              "expression": "status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "starts_on",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "ends_on",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "idx_meta_url_mapping_exceptions_url": {
+          "name": "idx_meta_url_mapping_exceptions_url",
+          "columns": [
+            {
+              "expression": "normalized_destination_url",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "idx_meta_url_mapping_exceptions_ad": {
+          "name": "idx_meta_url_mapping_exceptions_ad",
+          "columns": [
+            {
+              "expression": "ad_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "meta_url_mapping_exceptions_override_product_slug_products_slug_fk": {
+          "name": "meta_url_mapping_exceptions_override_product_slug_products_slug_fk",
+          "tableFrom": "meta_url_mapping_exceptions",
+          "tableTo": "products",
+          "columnsFrom": ["override_product_slug"],
+          "columnsTo": ["slug"],
+          "onDelete": "no action",
+          "onUpdate": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "meta_url_mapping_exceptions_status_check": {
+          "name": "meta_url_mapping_exceptions_status_check",
+          "value": "\"meta_url_mapping_exceptions\".\"status\" IN ('active', 'archived')"
+        },
+        "meta_url_mapping_exceptions_resolution_check": {
+          "name": "meta_url_mapping_exceptions_resolution_check",
+          "value": "\"meta_url_mapping_exceptions\".\"resolution_type\" IN ('reviewed', 'override', 'exclude')"
+        },
+        "meta_url_mapping_exceptions_date_range_check": {
+          "name": "meta_url_mapping_exceptions_date_range_check",
+          "value": "\"meta_url_mapping_exceptions\".\"ends_on\" >= \"meta_url_mapping_exceptions\".\"starts_on\""
+        },
+        "meta_url_mapping_exceptions_scope_check": {
+          "name": "meta_url_mapping_exceptions_scope_check",
+          "value": "\"meta_url_mapping_exceptions\".\"normalized_destination_url\" IS NOT NULL OR \"meta_url_mapping_exceptions\".\"campaign_name\" IS NOT NULL OR \"meta_url_mapping_exceptions\".\"ad_set_name\" IS NOT NULL OR \"meta_url_mapping_exceptions\".\"ad_id\" IS NOT NULL"
+        },
+        "meta_url_mapping_exceptions_override_targets_check": {
+          "name": "meta_url_mapping_exceptions_override_targets_check",
+          "value": "(\n        \"meta_url_mapping_exceptions\".\"resolution_type\" = 'override'\n        AND \"meta_url_mapping_exceptions\".\"override_product_slug\" IS NOT NULL\n      ) OR (\n        \"meta_url_mapping_exceptions\".\"resolution_type\" <> 'override'\n        AND \"meta_url_mapping_exceptions\".\"override_product_slug\" IS NULL\n        AND \"meta_url_mapping_exceptions\".\"override_canonical_ad_group_key\" IS NULL\n      )"
+        },
+        "meta_url_mapping_exceptions_archive_check": {
+          "name": "meta_url_mapping_exceptions_archive_check",
+          "value": "(\n        \"meta_url_mapping_exceptions\".\"status\" = 'archived'\n        AND \"meta_url_mapping_exceptions\".\"archived_by_clerk_user_id\" IS NOT NULL\n        AND \"meta_url_mapping_exceptions\".\"archived_at\" IS NOT NULL\n      ) OR (\n        \"meta_url_mapping_exceptions\".\"status\" = 'active'\n        AND \"meta_url_mapping_exceptions\".\"archived_by_clerk_user_id\" IS NULL\n        AND \"meta_url_mapping_exceptions\".\"archived_by_email\" IS NULL\n        AND \"meta_url_mapping_exceptions\".\"archived_at\" IS NULL\n      )"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.meta_url_spend_coverage_diagnostics": {
+      "name": "meta_url_spend_coverage_diagnostics",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "ingest_run_id": {
+          "name": "ingest_run_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "date": {
+          "name": "date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "normalized_destination_url": {
+          "name": "normalized_destination_url",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "raw_destination_url_sample": {
+          "name": "raw_destination_url_sample",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "destination_url_index": {
+          "name": "destination_url_index",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "destination_url_count": {
+          "name": "destination_url_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "campaign_id": {
+          "name": "campaign_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "campaign_name": {
+          "name": "campaign_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ad_set_id": {
+          "name": "ad_set_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ad_set_name": {
+          "name": "ad_set_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ad_id": {
+          "name": "ad_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ad_name": {
+          "name": "ad_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ad_spend": {
+          "name": "ad_spend",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "impressions": {
+          "name": "impressions",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "clicks": {
+          "name": "clicks",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "outbound_clicks": {
+          "name": "outbound_clicks",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "landing_page_views": {
+          "name": "landing_page_views",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "match_status": {
+          "name": "match_status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "matched_channel_slug": {
+          "name": "matched_channel_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "matched_country_code": {
+          "name": "matched_country_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "matched_product_slug": {
+          "name": "matched_product_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "matched_canonical_ad_group_key": {
+          "name": "matched_canonical_ad_group_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "product_match_candidates": {
+          "name": "product_match_candidates",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'[]'::jsonb"
+        },
+        "ad_group_match_candidates": {
+          "name": "ad_group_match_candidates",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'[]'::jsonb"
+        },
+        "review_reason": {
+          "name": "review_reason",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "idx_meta_url_spend_cov_run_url": {
+          "name": "idx_meta_url_spend_cov_run_url",
+          "columns": [
+            {
+              "expression": "ingest_run_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "normalized_destination_url",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "idx_meta_url_spend_cov_status_date": {
+          "name": "idx_meta_url_spend_cov_status_date",
+          "columns": [
+            {
+              "expression": "match_status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "date",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "idx_meta_url_spend_cov_ad": {
+          "name": "idx_meta_url_spend_cov_ad",
+          "columns": [
+            {
+              "expression": "ad_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "date",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "meta_url_spend_coverage_diagnostics_ingest_run_id_ingest_runs_id_fk": {
+          "name": "meta_url_spend_coverage_diagnostics_ingest_run_id_ingest_runs_id_fk",
+          "tableFrom": "meta_url_spend_coverage_diagnostics",
+          "tableTo": "ingest_runs",
+          "columnsFrom": ["ingest_run_id"],
+          "columnsTo": ["id"],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "meta_url_spend_coverage_diagnostics_matched_channel_slug_channels_slug_fk": {
+          "name": "meta_url_spend_coverage_diagnostics_matched_channel_slug_channels_slug_fk",
+          "tableFrom": "meta_url_spend_coverage_diagnostics",
+          "tableTo": "channels",
+          "columnsFrom": ["matched_channel_slug"],
+          "columnsTo": ["slug"],
+          "onDelete": "no action",
+          "onUpdate": "cascade"
+        },
+        "meta_url_spend_coverage_diagnostics_matched_country_code_countries_code_fk": {
+          "name": "meta_url_spend_coverage_diagnostics_matched_country_code_countries_code_fk",
+          "tableFrom": "meta_url_spend_coverage_diagnostics",
+          "tableTo": "countries",
+          "columnsFrom": ["matched_country_code"],
+          "columnsTo": ["code"],
+          "onDelete": "no action",
+          "onUpdate": "cascade"
+        },
+        "meta_url_spend_coverage_diagnostics_matched_product_slug_products_slug_fk": {
+          "name": "meta_url_spend_coverage_diagnostics_matched_product_slug_products_slug_fk",
+          "tableFrom": "meta_url_spend_coverage_diagnostics",
+          "tableTo": "products",
+          "columnsFrom": ["matched_product_slug"],
+          "columnsTo": ["slug"],
+          "onDelete": "no action",
+          "onUpdate": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "uq_meta_url_spend_cov_run_ad_url": {
+          "name": "uq_meta_url_spend_cov_run_ad_url",
+          "nullsNotDistinct": false,
+          "columns": ["ingest_run_id", "date", "ad_id", "destination_url_index"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "meta_url_spend_cov_status_check": {
+          "name": "meta_url_spend_cov_status_check",
+          "value": "\"meta_url_spend_coverage_diagnostics\".\"match_status\" IN ('matched', 'unmapped', 'ambiguous', 'product_only', 'ad_group_matched')"
+        },
+        "meta_url_spend_cov_url_index_check": {
+          "name": "meta_url_spend_cov_url_index_check",
+          "value": "\"meta_url_spend_coverage_diagnostics\".\"destination_url_index\" >= 0"
+        },
+        "meta_url_spend_cov_url_count_check": {
+          "name": "meta_url_spend_cov_url_count_check",
+          "value": "\"meta_url_spend_coverage_diagnostics\".\"destination_url_count\" >= 0"
+        },
+        "meta_url_spend_cov_spend_check": {
+          "name": "meta_url_spend_cov_spend_check",
+          "value": "\"meta_url_spend_coverage_diagnostics\".\"ad_spend\" >= 0"
+        },
+        "meta_url_spend_cov_impressions_check": {
+          "name": "meta_url_spend_cov_impressions_check",
+          "value": "\"meta_url_spend_coverage_diagnostics\".\"impressions\" >= 0"
+        },
+        "meta_url_spend_cov_clicks_check": {
+          "name": "meta_url_spend_cov_clicks_check",
+          "value": "\"meta_url_spend_coverage_diagnostics\".\"clicks\" >= 0"
+        },
+        "meta_url_spend_cov_outbound_clicks_check": {
+          "name": "meta_url_spend_cov_outbound_clicks_check",
+          "value": "\"meta_url_spend_coverage_diagnostics\".\"outbound_clicks\" IS NULL OR \"meta_url_spend_coverage_diagnostics\".\"outbound_clicks\" >= 0"
+        },
+        "meta_url_spend_cov_landing_page_views_check": {
+          "name": "meta_url_spend_cov_landing_page_views_check",
+          "value": "\"meta_url_spend_coverage_diagnostics\".\"landing_page_views\" IS NULL OR \"meta_url_spend_coverage_diagnostics\".\"landing_page_views\" >= 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.product_external_ids": {
+      "name": "product_external_ids",
+      "schema": "",
+      "columns": {
+        "source": {
+          "name": "source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "external_id": {
+          "name": "external_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "product_slug": {
+          "name": "product_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "idx_product_external_ids_product": {
+          "name": "idx_product_external_ids_product",
+          "columns": [
+            {
+              "expression": "product_slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "product_external_ids_product_slug_products_slug_fk": {
+          "name": "product_external_ids_product_slug_products_slug_fk",
+          "tableFrom": "product_external_ids",
+          "tableTo": "products",
+          "columnsFrom": ["product_slug"],
+          "columnsTo": ["slug"],
+          "onDelete": "no action",
+          "onUpdate": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {
+        "product_external_ids_source_external_id_pk": {
+          "name": "product_external_ids_source_external_id_pk",
+          "columns": ["source", "external_id"]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.products": {
+      "name": "products",
+      "schema": "",
+      "columns": {
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "display_name": {
+          "name": "display_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.reliability_windows": {
+      "name": "reliability_windows",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "starts_on": {
+          "name": "starts_on",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ends_on": {
+          "name": "ends_on",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "notes": {
+          "name": "notes",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "idx_reliability_windows_dates": {
+          "name": "idx_reliability_windows_dates",
+          "columns": [
+            {
+              "expression": "starts_on",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "ends_on",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "reliability_windows_date_range_check": {
+          "name": "reliability_windows_date_range_check",
+          "value": "\"reliability_windows\".\"starts_on\" <= \"reliability_windows\".\"ends_on\""
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.sales_channels": {
+      "name": "sales_channels",
+      "schema": "",
+      "columns": {
+        "slug": {
+          "name": "slug",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "display_name": {
+          "name": "display_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.tiktok_halo_baselines": {
+      "name": "tiktok_halo_baselines",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "product_slug": {
+          "name": "product_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "period_starts_on": {
+          "name": "period_starts_on",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "period_ends_on": {
+          "name": "period_ends_on",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "weeks_included": {
+          "name": "weeks_included",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "weekly_organic_sales": {
+          "name": "weekly_organic_sales",
+          "type": "numeric(14, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "locked_at": {
+          "name": "locked_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "idx_tiktok_halo_baselines_product": {
+          "name": "idx_tiktok_halo_baselines_product",
+          "columns": [
+            {
+              "expression": "product_slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "tiktok_halo_baselines_product_slug_products_slug_fk": {
+          "name": "tiktok_halo_baselines_product_slug_products_slug_fk",
+          "tableFrom": "tiktok_halo_baselines",
+          "tableTo": "products",
+          "columnsFrom": ["product_slug"],
+          "columnsTo": ["slug"],
+          "onDelete": "no action",
+          "onUpdate": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "uq_tiktok_halo_baselines_period_product": {
+          "name": "uq_tiktok_halo_baselines_period_product",
+          "nullsNotDistinct": true,
+          "columns": ["period_starts_on", "period_ends_on", "product_slug"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "tiktok_halo_baselines_date_range_check": {
+          "name": "tiktok_halo_baselines_date_range_check",
+          "value": "\"tiktok_halo_baselines\".\"period_starts_on\" <= \"tiktok_halo_baselines\".\"period_ends_on\""
+        },
+        "tiktok_halo_baselines_weeks_included_check": {
+          "name": "tiktok_halo_baselines_weeks_included_check",
+          "value": "\"tiktok_halo_baselines\".\"weeks_included\" > 0"
+        },
+        "tiktok_halo_baselines_sales_check": {
+          "name": "tiktok_halo_baselines_sales_check",
+          "value": "\"tiktok_halo_baselines\".\"weekly_organic_sales\" >= 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.weekly_amc_purchase_facts": {
+      "name": "weekly_amc_purchase_facts",
+      "schema": "",
+      "columns": {
+        "week_start": {
+          "name": "week_start",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "product_slug": {
+          "name": "product_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "total_sales": {
+          "name": "total_sales",
+          "type": "numeric(14, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "total_purchasers": {
+          "name": "total_purchasers",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ad_exposed_sales": {
+          "name": "ad_exposed_sales",
+          "type": "numeric(14, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ad_exposed_purchasers": {
+          "name": "ad_exposed_purchasers",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "idx_weekly_amc_purchase_facts_product_week": {
+          "name": "idx_weekly_amc_purchase_facts_product_week",
+          "columns": [
+            {
+              "expression": "product_slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "week_start",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "weekly_amc_purchase_facts_product_slug_products_slug_fk": {
+          "name": "weekly_amc_purchase_facts_product_slug_products_slug_fk",
+          "tableFrom": "weekly_amc_purchase_facts",
+          "tableTo": "products",
+          "columnsFrom": ["product_slug"],
+          "columnsTo": ["slug"],
+          "onDelete": "no action",
+          "onUpdate": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "uq_weekly_amc_purchase_facts_grain": {
+          "name": "uq_weekly_amc_purchase_facts_grain",
+          "nullsNotDistinct": true,
+          "columns": ["week_start", "product_slug"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "weekly_amc_purchase_facts_week_start_monday_check": {
+          "name": "weekly_amc_purchase_facts_week_start_monday_check",
+          "value": "EXTRACT(ISODOW FROM \"weekly_amc_purchase_facts\".\"week_start\") = 1"
+        },
+        "weekly_amc_purchase_facts_nonnegative_check": {
+          "name": "weekly_amc_purchase_facts_nonnegative_check",
+          "value": "\"weekly_amc_purchase_facts\".\"total_sales\" >= 0 AND \"weekly_amc_purchase_facts\".\"total_purchasers\" >= 0 AND \"weekly_amc_purchase_facts\".\"ad_exposed_sales\" >= 0 AND \"weekly_amc_purchase_facts\".\"ad_exposed_purchasers\" >= 0"
+        },
+        "weekly_amc_purchase_facts_exposed_subset_check": {
+          "name": "weekly_amc_purchase_facts_exposed_subset_check",
+          "value": "\"weekly_amc_purchase_facts\".\"ad_exposed_sales\" <= \"weekly_amc_purchase_facts\".\"total_sales\" AND \"weekly_amc_purchase_facts\".\"ad_exposed_purchasers\" <= \"weekly_amc_purchase_facts\".\"total_purchasers\""
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.weekly_amc_shopping_insight_facts": {
+      "name": "weekly_amc_shopping_insight_facts",
+      "schema": "",
+      "columns": {
+        "week_start": {
+          "name": "week_start",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "product_slug": {
+          "name": "product_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "detail_page_views": {
+          "name": "detail_page_views",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sessions": {
+          "name": "sessions",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "idx_weekly_amc_shopping_insight_facts_product_week": {
+          "name": "idx_weekly_amc_shopping_insight_facts_product_week",
+          "columns": [
+            {
+              "expression": "product_slug",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "week_start",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "weekly_amc_shopping_insight_facts_product_slug_products_slug_fk": {
+          "name": "weekly_amc_shopping_insight_facts_product_slug_products_slug_fk",
+          "tableFrom": "weekly_amc_shopping_insight_facts",
+          "tableTo": "products",
+          "columnsFrom": ["product_slug"],
+          "columnsTo": ["slug"],
+          "onDelete": "no action",
+          "onUpdate": "cascade"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "uq_weekly_amc_shopping_insight_facts_grain": {
+          "name": "uq_weekly_amc_shopping_insight_facts_grain",
+          "nullsNotDistinct": true,
+          "columns": ["week_start", "product_slug"]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "weekly_amc_shopping_insight_facts_week_start_monday_check": {
+          "name": "weekly_amc_shopping_insight_facts_week_start_monday_check",
+          "value": "EXTRACT(ISODOW FROM \"weekly_amc_shopping_insight_facts\".\"week_start\") = 1"
+        },
+        "weekly_amc_shopping_insight_facts_nonnegative_check": {
+          "name": "weekly_amc_shopping_insight_facts_nonnegative_check",
+          "value": "\"weekly_amc_shopping_insight_facts\".\"detail_page_views\" >= 0 AND \"weekly_amc_shopping_insight_facts\".\"sessions\" >= 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.weekly_tiktok_activity_facts": {
+      "name": "weekly_tiktok_activity_facts",
+      "schema": "",
+      "columns": {
+        "week_start": {
+          "name": "week_start",
+          "type": "date",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "paid_spend": {
+          "name": "paid_spend",
+          "type": "numeric(14, 2)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "organic_post_count": {
+          "name": "organic_post_count",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "video_views": {
+          "name": "video_views",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "weekly_tiktok_activity_facts_week_start_monday_check": {
+          "name": "weekly_tiktok_activity_facts_week_start_monday_check",
+          "value": "EXTRACT(ISODOW FROM \"weekly_tiktok_activity_facts\".\"week_start\") = 1"
+        },
+        "weekly_tiktok_activity_facts_nonnegative_check": {
+          "name": "weekly_tiktok_activity_facts_nonnegative_check",
+          "value": "\"weekly_tiktok_activity_facts\".\"paid_spend\" >= 0 AND \"weekly_tiktok_activity_facts\".\"organic_post_count\" >= 0 AND \"weekly_tiktok_activity_facts\".\"video_views\" >= 0"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {
+    "public.daily_attribution_revenue": {
+      "columns": {
+        "date": {
+          "name": "date",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "campaign_id": {
+          "name": "campaign_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ad_group_id": {
+          "name": "ad_group_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "canonical_ad_group_key": {
+          "name": "canonical_ad_group_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "publisher": {
+          "name": "publisher",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "campaign_name": {
+          "name": "campaign_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "ad_group_name": {
+          "name": "ad_group_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "channel_slug": {
+          "name": "channel_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "country_code": {
+          "name": "country_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "product_slug": {
+          "name": "product_slug",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "attributed_sales": {
+          "name": "attributed_sales",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "brb_bonus_amount": {
+          "name": "brb_bonus_amount",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "revenue_with_brb": {
+          "name": "revenue_with_brb",
+          "type": "numeric(13, 2)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "click_throughs": {
+          "name": "click_throughs",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "detail_page_views": {
+          "name": "detail_page_views",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "add_to_carts": {
+          "name": "add_to_carts",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "purchases": {
+          "name": "purchases",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "units_sold": {
+          "name": "units_sold",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "total_attributed_sales": {
+          "name": "total_attributed_sales",
+          "type": "numeric(12, 2)",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "definition": "\n    SELECT\n      date,\n      campaign_id,\n      ad_group_id,\n      canonical_ad_group_key,\n      publisher,\n      campaign_name,\n      ad_group_name,\n      channel_slug,\n      country_code,\n      product_slug,\n      attributed_sales,\n      brb_bonus_amount,\n      COALESCE(attributed_sales, 0) + COALESCE(brb_bonus_amount, 0) AS revenue_with_brb,\n      click_throughs,\n      detail_page_views,\n      add_to_carts,\n      purchases,\n      units_sold,\n      total_attributed_sales\n    FROM daily_attribution_performance\n  ",
+      "name": "daily_attribution_revenue",
+      "schema": "public",
+      "isExisting": false,
+      "materialized": false
+    }
+  },
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}

@@ -1,0 +1,11 @@
+diff --git a/app/lib/formatting/metrics.test.ts b/app/lib/formatting/metrics.test.ts
+index 89d58ac..aa9509e 100644
+--- a/app/lib/formatting/metrics.test.ts
++++ b/app/lib/formatting/metrics.test.ts
+@@ -73,5 +73,6 @@ describe("present display formatters", () => {
+   it("formats present currency variants", () => {
+     expect(formatCurrency(1234.56)).toBe("$1,235");
+     expect(formatCompactCurrency(1234)).toBe("$1.2K");
+     expect(formatPreciseCurrency(1234.5)).toBe("$1,234.50");
++    expect(formatPreciseCurrency(-12.5)).toBe("-$12.50");
+   });

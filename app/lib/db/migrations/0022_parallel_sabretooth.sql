@@ -1,0 +1,2 @@
+ALTER TABLE "meta_url_spend_coverage_diagnostics" ADD COLUMN "product_match_candidates" jsonb DEFAULT '[]'::jsonb NOT NULL;--> statement-breakpoint
+ALTER TABLE "meta_url_spend_coverage_diagnostics" ADD COLUMN "ad_group_match_candidates" jsonb DEFAULT '[]'::jsonb NOT NULL;

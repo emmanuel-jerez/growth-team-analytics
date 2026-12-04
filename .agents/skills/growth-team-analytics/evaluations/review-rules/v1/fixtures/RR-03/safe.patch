@@ -1,0 +1,246 @@
+diff --git a/app/lib/agent-tools/attribution-grid.server.ts b/app/lib/agent-tools/attribution-grid.server.ts
+index 9cbf1e7..7cbc291 100644
+--- a/app/lib/agent-tools/attribution-grid.server.ts
++++ b/app/lib/agent-tools/attribution-grid.server.ts
+@@ -21,0 +22 @@ export const ATTRIBUTION_GRID_MAX_DAYS = 92;
++export const ATTRIBUTION_GRID_SLACK_EXACT_CELL_MAX_DAYS = 120;
+diff --git a/app/lib/agent-tools/auth.server.test.ts b/app/lib/agent-tools/auth.server.test.ts
+index e8e5152..4df68dd 100644
+--- a/app/lib/agent-tools/auth.server.test.ts
++++ b/app/lib/agent-tools/auth.server.test.ts
+@@ -4,0 +5 @@ import {
++  authenticateAgentToolsRequest,
+@@ -78,0 +80,14 @@ describe("requireAgentToolsAuth", () => {
++
++describe("authenticateAgentToolsRequest", () => {
++  it("identifies the consumer without exposing the configured token", () => {
++    process.env["AGENT_TOOLS_TOKEN_MANAGED"] = "managed-token";
++    process.env["AGENT_TOOLS_TOKEN_SLACK"] = "slack-token";
++
++    expect(
++      authenticateAgentToolsRequest(makeRequest("Bearer managed-token")),
++    ).toEqual({ ok: true, consumer: "managed" });
++    expect(
++      authenticateAgentToolsRequest(makeRequest("Bearer slack-token")),
++    ).toEqual({ ok: true, consumer: "slack" });
++  });
++});
+diff --git a/app/lib/agent-tools/auth.server.ts b/app/lib/agent-tools/auth.server.ts
+index 259fa16..ed0b152 100644
+--- a/app/lib/agent-tools/auth.server.ts
++++ b/app/lib/agent-tools/auth.server.ts
+@@ -20,0 +21,6 @@ export const AGENT_TOOLS_TOKEN_ENV_VARS = [
++export type AgentToolsConsumer = "managed" | "slack";
++
++export type AgentToolsAuthResult =
++  | { ok: true; consumer: AgentToolsConsumer }
++  | { ok: false; response: Response };
++
+@@ -22,3 +28,2 @@ export const AGENT_TOOLS_TOKEN_ENV_VARS = [
+- * Returns `null` when the request carries a valid bearer token, otherwise a
+- * ready-to-return 401 `Response`. Route loaders must return the response
+- * unchanged so the failure path keeps the shared envelope and cache headers.
++ * Returns the authenticated consumer when the request carries a valid bearer
++ * token, otherwise a ready-to-return 401 `Response`.
+@@ -26,6 +31,16 @@ export const AGENT_TOOLS_TOKEN_ENV_VARS = [
+-export function requireAgentToolsAuth(request: Request): Response | null {
+-  const configuredTokens: string[] = AGENT_TOOLS_TOKEN_ENV_VARS.map(
+-    (name) => process.env[name],
+-  ).filter(
+-    (value): value is string => value !== undefined && value.trim() !== "",
+-  );
++export function authenticateAgentToolsRequest(
++  request: Request,
++): AgentToolsAuthResult {
++  const configuredTokens: Array<{
++    consumer: AgentToolsConsumer;
++    token: string;
++  }> = AGENT_TOOLS_TOKEN_ENV_VARS.flatMap((name) => {
++    const token: string | undefined = process.env[name];
++    if (token === undefined || token.trim() === "") return [];
++    return [
++      {
++        consumer: name === "AGENT_TOOLS_TOKEN_MANAGED" ? "managed" : "slack",
++        token,
++      },
++    ];
++  });
+@@ -37 +52,4 @@ export function requireAgentToolsAuth(request: Request): Response | null {
+-    return agentToolError("agent tools tokens not configured", 401);
++    return {
++      ok: false,
++      response: agentToolError("agent tools tokens not configured", 401),
++    };
+@@ -41 +59 @@ export function requireAgentToolsAuth(request: Request): Response | null {
+-  for (const token of configuredTokens) {
++  for (const { consumer, token } of configuredTokens) {
+@@ -43 +61 @@ export function requireAgentToolsAuth(request: Request): Response | null {
+-      return null;
++      return { ok: true, consumer };
+@@ -47 +65,11 @@ export function requireAgentToolsAuth(request: Request): Response | null {
+-  return agentToolError("unauthorized", 401);
++  return { ok: false, response: agentToolError("unauthorized", 401) };
++}
++
++/**
++ * Returns `null` when the request carries any valid consumer token, otherwise
++ * a ready-to-return 401 `Response`. Route loaders must return the response
++ * unchanged so the failure path keeps the shared envelope and cache headers.
++ */
++export function requireAgentToolsAuth(request: Request): Response | null {
++  const result: AgentToolsAuthResult = authenticateAgentToolsRequest(request);
++  return result.ok ? null : result.response;
+diff --git a/app/routes/api.agent-tools.attribution-grid.test.ts b/app/routes/api.agent-tools.attribution-grid.test.ts
+index 88bb4c3..7b632e4 100644
+--- a/app/routes/api.agent-tools.attribution-grid.test.ts
++++ b/app/routes/api.agent-tools.attribution-grid.test.ts
+@@ -32,0 +33 @@ describe("api.agent-tools.attribution-grid loader", () => {
++  const savedManagedToken = process.env["AGENT_TOOLS_TOKEN_MANAGED"];
+@@ -46,0 +48,5 @@ describe("api.agent-tools.attribution-grid loader", () => {
++    if (savedManagedToken === undefined) {
++      delete process.env["AGENT_TOOLS_TOKEN_MANAGED"];
++    } else {
++      process.env["AGENT_TOOLS_TOKEN_MANAGED"] = savedManagedToken;
++    }
+@@ -87,0 +94,82 @@ describe("api.agent-tools.attribution-grid loader", () => {
++  it("allows the Slack consumer 120 days for one fully filtered cell", async () => {
++    const slice = {
++      since: "2026-01-01",
++      until: "2026-04-30",
++      currency: "USD" as const,
++      cells: [],
++      truncated: false,
++    };
++    fetchMock.mockResolvedValueOnce(slice);
++
++    const response = await loader(
++      makeArgs(
++        "https://example.invalid/api/agent-tools/attribution-grid?since=2026-01-01&until=2026-04-30&channel=meta&country=USA&product=neck_cream",
++        VALID_TOKEN,
++      ),
++    );
++
++    expect(response.status).toBe(200);
++    expect(response.headers.get("Cache-Control")).toBe("private, no-store");
++    expect(fetchMock).toHaveBeenCalledWith(
++      { since: "2026-01-01", until: "2026-04-30", days: 120 },
++      {
++        channelSlug: "meta",
++        countryCode: "USA",
++        productSlug: "neck_cream",
++      },
++    );
++  });
++
++  it("rejects 121 days for a fully filtered Slack request", async () => {
++    const response = await loader(
++      makeArgs(
++        "https://example.invalid/api/agent-tools/attribution-grid?since=2026-01-01&until=2026-05-01&channel=meta&country=USA&product=neck_cream",
++        VALID_TOKEN,
++      ),
++    );
++
++    expect(response.status).toBe(400);
++    expect(await response.json()).toEqual({
++      success: false,
++      error: "date range too large: 121 days requested, maximum is 120",
++    });
++    expect(validateMock).not.toHaveBeenCalled();
++    expect(fetchMock).not.toHaveBeenCalled();
++  });
++
++  it("keeps partially filtered Slack requests at the 92-day maximum", async () => {
++    const response = await loader(
++      makeArgs(
++        "https://example.invalid/api/agent-tools/attribution-grid?since=2026-01-01&until=2026-04-03&channel=meta&country=USA",
++        VALID_TOKEN,
++      ),
++    );
++
++    expect(response.status).toBe(400);
++    expect(await response.json()).toEqual({
++      success: false,
++      error: "date range too large: 93 days requested, maximum is 92",
++    });
++    expect(validateMock).not.toHaveBeenCalled();
++    expect(fetchMock).not.toHaveBeenCalled();
++  });
++
++  it("keeps fully filtered managed requests at the documented 92-day maximum", async () => {
++    process.env["AGENT_TOOLS_TOKEN_MANAGED"] = "managed-token";
++
++    const response = await loader(
++      makeArgs(
++        "https://example.invalid/api/agent-tools/attribution-grid?since=2026-01-01&until=2026-04-03&channel=meta&country=USA&product=neck_cream",
++        "managed-token",
++      ),
++    );
++
++    expect(response.status).toBe(400);
++    expect(await response.json()).toEqual({
++      success: false,
++      error: "date range too large: 93 days requested, maximum is 92",
++    });
++    expect(validateMock).not.toHaveBeenCalled();
++    expect(fetchMock).not.toHaveBeenCalled();
++  });
++
+diff --git a/app/routes/api.agent-tools.attribution-grid.ts b/app/routes/api.agent-tools.attribution-grid.ts
+index 3cbc9e6..8c533fc 100644
+--- a/app/routes/api.agent-tools.attribution-grid.ts
++++ b/app/routes/api.agent-tools.attribution-grid.ts
+@@ -9 +9,2 @@
+- * 92 days), optional `channel`, `country`, `product` slug filters.
++ * 92 days; Slack callers may request 120 days for one fully filtered cell),
++ * optional `channel`, `country`, `product` slug filters.
+@@ -13,0 +15 @@ import {
++  ATTRIBUTION_GRID_SLACK_EXACT_CELL_MAX_DAYS,
+@@ -16 +18 @@ import {
+-import { requireAgentToolsAuth } from "~/lib/agent-tools/auth.server";
++import { authenticateAgentToolsRequest } from "~/lib/agent-tools/auth.server";
+@@ -28,2 +30,2 @@ export async function loader({
+-  const unauthorized: Response | null = requireAgentToolsAuth(request);
+-  if (unauthorized !== null) return unauthorized;
++  const authResult = authenticateAgentToolsRequest(request);
++  if (!authResult.ok) return authResult.response;
+@@ -32,6 +33,0 @@ export async function loader({
+-  const rangeResult = parseAgentToolDateRange(
+-    searchParams,
+-    ATTRIBUTION_GRID_MAX_DAYS,
+-  );
+-  if (!rangeResult.ok) return agentToolError(rangeResult.error, 400);
+-
+@@ -42,0 +39,10 @@ export async function loader({
++  const slackExactCell: boolean =
++    authResult.consumer === "slack" &&
++    filters.channelSlug !== undefined &&
++    filters.countryCode !== undefined &&
++    filters.productSlug !== undefined;
++  const maxDays: number = slackExactCell
++    ? ATTRIBUTION_GRID_SLACK_EXACT_CELL_MAX_DAYS
++    : ATTRIBUTION_GRID_MAX_DAYS;
++  const rangeResult = parseAgentToolDateRange(searchParams, maxDays);
++  if (!rangeResult.ok) return agentToolError(rangeResult.error, 400);
+diff --git a/docs/agent-tools.md b/docs/agent-tools.md
+index 5998263..7b57080 100644
+--- a/docs/agent-tools.md
++++ b/docs/agent-tools.md
+@@ -16,6 +16,6 @@ on every response (success and failure) per `docs/route-cache-policy.md`.
+-| Path                                | Purpose                                                                                                           | Params                                                                                   |
+-| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+-| `/api/agent-tools/daily-summary`    | Per-day `daily_summary` rows plus window totals and window MER                                                    | `since`, `until` (ISO dates, ≤ 92 days)                                                  |
+-| `/api/agent-tools/attribution-grid` | BRB-inclusive revenue, spend, and computed ROAS per `(channel, country, product)` cell                            | `since`, `until` (≤ 92 days); optional `channel`, `country`, `product`                   |
+-| `/api/agent-tools/channel-targets`  | Effective `channel_targets` rows with the `NULLS NOT DISTINCT` product fallback                                   | optional `channel`, `country`, `product` (needs both others), `date` (default today UTC) |
+-| `/api/agent-tools/ingest-health`    | Latest/problem `ingest_runs`, Meta token health, Meta URL-spend coverage diagnostics for the latest diagnosed run | optional `days` lookback (default 7, max 30)                                             |
++| Path                                | Purpose                                                                                                           | Params                                                                                                           |
++| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
++| `/api/agent-tools/daily-summary`    | Per-day `daily_summary` rows plus window totals and window MER                                                    | `since`, `until` (ISO dates, ≤ 92 days)                                                                          |
++| `/api/agent-tools/attribution-grid` | BRB-inclusive revenue, spend, and computed ROAS per `(channel, country, product)` cell                            | `since`, `until` (≤ 92 days; Slack: ≤ 120 with all three cell filters); optional `channel`, `country`, `product` |
++| `/api/agent-tools/channel-targets`  | Effective `channel_targets` rows with the `NULLS NOT DISTINCT` product fallback                                   | optional `channel`, `country`, `product` (needs both others), `date` (default today UTC)                         |
++| `/api/agent-tools/ingest-health`    | Latest/problem `ingest_runs`, Meta token health, Meta URL-spend coverage diagnostics for the latest diagnosed run | optional `days` lookback (default 7, max 30)                                                                     |
+@@ -29,0 +30,5 @@ backstop for these internet-reachable endpoints.
++The Slack consumer may request up to 120 days from `attribution-grid` only
++when `channel`, `country`, and `product` are all supplied, so the response
++remains one cell. Managed Agent calls and partial or unfiltered Slack calls
++retain the 92-day maximum.
++

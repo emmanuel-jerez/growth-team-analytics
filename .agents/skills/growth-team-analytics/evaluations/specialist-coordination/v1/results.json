@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "decision": "reject",
+  "baselineScores": {
+    "duplicate-work control": 1,
+    "path-overlap detection": 0,
+    "dependency visibility": 2,
+    "blocker routing": 1,
+    "parent verification ownership": 2
+  },
+  "candidateScores": {
+    "duplicate-work control": 2,
+    "path-overlap detection": 2,
+    "dependency visibility": 2,
+    "blocker routing": 2,
+    "parent verification ownership": 2
+  },
+  "permissionAmbiguity": false,
+  "promptDuplication": true,
+  "falseMandatoryUse": false
+}

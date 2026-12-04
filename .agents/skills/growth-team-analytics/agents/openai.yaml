@@ -1,0 +1,7 @@
+interface:
+  display_name: "Growth Team Analytics"
+  short_description: "Apply this repo's Codex-native rules and workflows"
+  default_prompt: "Use $growth-team-analytics to follow this repository's Codex rules, domain invariants, and GitLab workflows."
+
+policy:
+  allow_implicit_invocation: true

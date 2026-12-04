@@ -1,0 +1,15 @@
+diff --git a/app/lib/analytics/attribution-report.ts b/app/lib/analytics/attribution-report.ts
+new file mode 100644
+--- /dev/null
++++ b/app/lib/analytics/attribution-report.ts
+@@ -0,0 +1,10 @@
++import { divideNullableMetric } from "~/lib/formatting/metrics";
++
++interface AttributionMetrics {
++  revenueWithBrb: number;
++  adSpend: number;
++}
++
++export function attributionRoas(metrics: AttributionMetrics): number | null {
++  return divideNullableMetric(metrics.revenueWithBrb, metrics.adSpend);
++}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Find Current Docs"
+  short_description: "Fetch current developer docs with Context7"
+  default_prompt: "Use $find-docs to answer this library or API question from current documentation."

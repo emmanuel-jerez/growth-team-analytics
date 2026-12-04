@@ -1,0 +1,40 @@
+{
+  "data": [
+    {
+      "campaign_id": "120200000000000001",
+      "campaign_name": "Neck Cream - Meta - USA - 2026-02-03",
+      "spend": "412.57",
+      "impressions": "84210",
+      "clicks": "1923",
+      "date_start": "2026-05-01",
+      "date_stop": "2026-05-01",
+      "account_currency": "USD"
+    },
+    {
+      "campaign_id": "120200000000000001",
+      "campaign_name": "Neck Cream - Meta - USA - 2026-02-03",
+      "spend": "389.21",
+      "impressions": "79103",
+      "clicks": "1810",
+      "date_start": "2026-05-02",
+      "date_stop": "2026-05-02",
+      "account_currency": "USD"
+    },
+    {
+      "campaign_id": "120200000000000002",
+      "campaign_name": "Belly Cream - Meta - USA - 2026-02-03 - Influencer campaign",
+      "spend": "215.00",
+      "impressions": "41200",
+      "clicks": "812",
+      "date_start": "2026-05-01",
+      "date_stop": "2026-05-01",
+      "account_currency": "USD"
+    }
+  ],
+  "paging": {
+    "cursors": {
+      "before": "MAZDZD",
+      "after": "MjQZD"
+    }
+  }
+}

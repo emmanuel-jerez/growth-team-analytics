@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "keep-mr-review-focused",
+  "origin": {
+    "repository": "beauty-co/growth-team-analytics",
+    "mr_iid": 444,
+    "commit_sha": "ea0cce906224c48e7107921a8c8b92e4812835e7",
+    "review_iteration": 18,
+    "observed_at": "2026-08-12"
+  },
+  "observed_problem": {
+    "summary": "The review-process MR grew from calibrating blocker quality into an exhaustive workflow engine. Later reviews found valid defects in that new machinery, but those defects did not show that an ordinary MR with a material product bug would be approved.",
+    "evidence": [
+      "MR !444 reached 18 independent reviews while its final findings concerned description-only review publication, recovery of review bookkeeping after a failed push, and reachability of legacy-loop adoption state.",
+      "The paused branch contains a 1,575-line transition model, a 396-line state CLI, and 1,573 lines of dedicated model and CLI tests, making review-loop bookkeeping a larger correctness target than the blocker-calibration problem that prompted the MR.",
+      "The repository's Claude workflow explicitly separates defects in the MR from adjacent follow-ups and design preferences; its normal review loops were observed to remain shorter without a comparable executable lifecycle model."
+    ]
+  },
+  "smallest_durable_surface": {
+    "kind": "guidance",
+    "paths": [
+      ".agents/skills/growth-team-analytics/workflows/git-proceed.md",
+      ".agents/skills/growth-team-analytics/workflows/mr-review-loop.md",
+      ".agents/skills/growth-team-analytics/workflows/system-mr-review.md"
+    ],
+    "durable_home": ".agents/skills/growth-team-analytics/workflows/mr-review-loop.md"
+  },
+  "recurrence_evidence": [
+    "Across MR !444's review history, successive fixes expanded the review control surface, after which later reviewers found sibling lifecycle and migration cases in the newly added machinery.",
+    "The iteration-18 stop repeated the adoption-reachability concern after two published fixes, demonstrating that another predicate-level patch would continue the same pattern rather than narrow review attention to approval blockers.",
+    "Earlier review-process analysis identified description corrections, adjacent hardening, and better versions of prior fixes as distinct sources of review churn that should not all keep an MR open."
+  ],
+  "evaluation": {
+    "method": "Two fresh read-only evaluators independently classified the same eight synthetic review observations using current-main guidance and candidate guidance. Cases included three material defects, a pre-existing security issue, two design or refactor alternatives, an unsupported parser edge case, and an unnecessary description detail.",
+    "baseline": "Current-main guidance blocked all three material defects and kept the five non-defects from holding the loop open. It classified three cases actionable, one follow-up, and four no-action.",
+    "candidate": "Candidate guidance preserved the same three blockers and five clean outcomes, while explicitly retaining a second adequate-fix redesign as a follow-up instead of dropping it. It classified three cases actionable, two follow-up, and three no-action, with no new blocker.",
+    "result": "pass"
+  },
+  "maintenance_risk": {
+    "false_positive_risk": "Over-calibration could dismiss a rare but material failure as an edge case. The guidance therefore keeps explicit safety and data invariants blocking and requires concrete impact rather than frequency alone.",
+    "ongoing_cost": "Three concise workflow edits and one evidence record. There is no new runtime, state file, CLI, credential, generated artifact, or exhaustive transition contract."
+  },
+  "follow_up_mr_link": "https://gitlab.com/beauty-co/growth-team-analytics/-/merge_requests/446",
+  "review_outcome": "pending"
+}

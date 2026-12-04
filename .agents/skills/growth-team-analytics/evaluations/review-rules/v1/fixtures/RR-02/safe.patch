@@ -1,0 +1,20 @@
+diff --git a/app/lib/summary/meta-spend-coverage.ts b/app/lib/summary/meta-spend-coverage.ts
+new file mode 100644
+--- /dev/null
++++ b/app/lib/summary/meta-spend-coverage.ts
+@@ -0,0 +1,15 @@
++interface MatchedSpendCoverage {
++  matchedAdSpend: number;
++  coverage: "partial";
++  mer: null;
++}
++
++export function describeMatchedSpend(
++  matchedAdSpend: number,
++): MatchedSpendCoverage {
++  return {
++    matchedAdSpend,
++    coverage: "partial" as const,
++    mer: null,
++  };
++}

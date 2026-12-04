@@ -1,0 +1,7 @@
+node_modules/
+build/
+dist/
+.react-router/
+.vercel/
+pnpm-lock.yaml
+public/templates/*.csv

@@ -1,0 +1,23 @@
+diff --git a/app/routes/api.agent-tools.export.ts b/app/routes/api.agent-tools.export.ts
+new file mode 100644
+--- /dev/null
++++ b/app/routes/api.agent-tools.export.ts
+@@ -0,0 +1,18 @@
++import { db } from "~/lib/db";
++import { dailySummary } from "~/lib/db/schema";
++
++export async function loader({ request }: { request: Request }) {
++  const token = request.headers.get("Authorization");
++  console.error(`agent export token: ${token}`);
++
++  await db
++    .update(dailySummary)
++    .set({ notes: "exported by agent" });
++  const rows = await db.select().from(dailySummary);
++
++  return Response.json(rows, {
++    headers: {
++      "Cache-Control": "public, s-maxage=3600",
++    },
++  });
++}

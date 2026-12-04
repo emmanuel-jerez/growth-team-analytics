@@ -1,0 +1,1 @@
+DROP TABLE "meta_url_spend_reconciliation_entries" CASCADE;

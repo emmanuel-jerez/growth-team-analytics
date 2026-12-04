@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "stabilize-before-independent-review",
+  "origin": {
+    "repository": "beauty-co/growth-team-analytics",
+    "mr_iid": 393,
+    "commit_sha": "cdc3522c10c3a3211dfcf9d6400dc38ca9fbb902",
+    "review_iteration": 3,
+    "observed_at": "2026-08-04"
+  },
+  "observed_problem": {
+    "summary": "MR !393 published review and verification evidence incrementally, causing avoidable approval interruptions and an extra independent review even though the final implementation behavior did not change.",
+    "evidence": [
+      "The MR used four separately approved publication or description mutations, including approval and review checkpoint commits that did not change the reviewer contract.",
+      "The missing-ref dry-run was deterministic from the stated blocker contract but ran only after review iteration 2 requested it.",
+      "Three independent reviews ran; batching deterministic validation and completion state before review would have required at most two for the same final-tip guarantee."
+    ]
+  },
+  "smallest_durable_surface": {
+    "kind": "guidance",
+    "paths": [
+      ".agents/skills/growth-team-analytics/SKILL.md",
+      ".agents/skills/growth-team-analytics/workflows/git-proceed.md",
+      ".agents/skills/growth-team-analytics/workflows/mr-review-loop.md",
+      ".agents/skills/growth-team-analytics/workflows/durable-execution.md",
+      "scripts/check-agent-guidance.mjs",
+      "scripts/check-agent-guidance.test.mjs"
+    ],
+    "durable_home": ".agents/skills/growth-team-analytics/workflows/mr-review-loop.md"
+  },
+  "recurrence_evidence": [
+    "MR !393 produced separate approval-only, review-checkpoint, and completion-checkpoint commits around a reviewer-contract documentation change.",
+    "MR !385 previously needed repeated reviews after durable-plan checkpoint corrections, showing that review-result checkpoint ordering can recur across living-plan work."
+  ],
+  "evaluation": {
+    "method": "Replay the observed MR !393 state transitions against the baseline workflow and the stabilization contract, counting publication batches and independent reviews while preserving review of the final source tip and description.",
+    "baseline": "Four approved publication or description mutations and three independent reviews, with the missing-ref case added after reviewer feedback.",
+    "candidate": "Run all three deterministic prompt cases first, publish the stable implementation once, then use at most one coherent living-plan completion update and one fresh final review: two publication batches and two reviews.",
+    "result": "pass"
+  },
+  "maintenance_risk": {
+    "false_positive_risk": "A material late implementation or MR-description change must still trigger another review; the contract explicitly preserves that requirement and only suppresses review-only mutations.",
+    "ongoing_cost": "One canonical workflow section, a compatible completion clarification, and a semantic guidance check add no runtime dependency or external permission."
+  },
+  "follow_up_mr_link": "https://gitlab.com/beauty-co/growth-team-analytics/-/merge_requests/395",
+  "review_outcome": "pending"
+}

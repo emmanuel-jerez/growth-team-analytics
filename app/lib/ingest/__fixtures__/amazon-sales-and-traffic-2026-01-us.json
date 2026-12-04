@@ -1,0 +1,408 @@
+{
+  "_comment": "Slimmed snapshot of GET_SALES_AND_TRAFFIC_REPORT salesAndTrafficByDate for the US marketplace (ATVPDKIKX0DER), Jan 2026. Generated 2026-05-01 from scripts-local/amazon-sample.json. Only the fields read by toDailySummaryRevenueRows are preserved (date + salesByDate.orderedProductSales / orderedProductSalesB2B). Values are real, not synthetic.",
+  "salesAndTrafficByDate": [
+    {
+      "date": "2026-01-01",
+      "salesByDate": {
+        "orderedProductSales": {
+          "amount": 58930.93,
+          "currencyCode": "USD"
+        },
+        "orderedProductSalesB2B": {
+          "amount": 217.45,
+          "currencyCode": "USD"
+        }
+      }
+    },
+    {
+      "date": "2026-01-02",
+      "salesByDate": {
+        "orderedProductSales": {
+          "amount": 62903.25,
+          "currencyCode": "USD"
+        },
+        "orderedProductSalesB2B": {
+          "amount": 490.9,
+          "currencyCode": "USD"
+        }
+      }
+    },
+    {
+      "date": "2026-01-03",
+      "salesByDate": {
+        "orderedProductSales": {
+          "amount": 63298.31,
+          "currencyCode": "USD"
+        },
+        "orderedProductSalesB2B": {
+          "amount": 616.37,
+          "currencyCode": "USD"
+        }
+      }
+    },
+    {
+      "date": "2026-01-04",
+      "salesByDate": {
+        "orderedProductSales": {
+          "amount": 67396.2,
+          "currencyCode": "USD"
+        },
+        "orderedProductSalesB2B": {
+          "amount": 528.87,
+          "currencyCode": "USD"
+        }
+      }
+    },
+    {
+      "date": "2026-01-05",
+      "salesByDate": {
+        "orderedProductSales": {
+          "amount": 60074.3,
+          "currencyCode": "USD"
+        },
+        "orderedProductSalesB2B": {
+          "amount": 599.85,
+          "currencyCode": "USD"
+        }
+      }
+    },
+    {
+      "date": "2026-01-06",
+      "salesByDate": {
+        "orderedProductSales": {
+          "amount": 69195.16,
+          "currencyCode": "USD"
+        },
+        "orderedProductSalesB2B": {
+          "amount": 479.88,
+          "currencyCode": "USD"
+        }
+      }
+    },
+    {
+      "date": "2026-01-07",
+      "salesByDate": {
+        "orderedProductSales": {
+          "amount": 62710.42,
+          "currencyCode": "USD"
+        },
+        "orderedProductSalesB2B": {
+          "amount": 1661.58,
+          "currencyCode": "USD"
+        }
+      }
+    },
+    {
+      "date": "2026-01-08",
+      "salesByDate": {
+        "orderedProductSales": {
+          "amount": 61105.22,
+          "currencyCode": "USD"
+        },
+        "orderedProductSalesB2B": {
+          "amount": 899.79,
+          "currencyCode": "USD"
+        }
+      }
+    },
+    {
+      "date": "2026-01-09",
+      "salesByDate": {
+        "orderedProductSales": {
+          "amount": 132175.99,
+          "currencyCode": "USD"
+        },
+        "orderedProductSalesB2B": {
+          "amount": 775.79,
+          "currencyCode": "USD"
+        }
+      }
+    },
+    {
+      "date": "2026-01-10",
+      "salesByDate": {
+        "orderedProductSales": {
+          "amount": 95907.96,
+          "currencyCode": "USD"
+        },
+        "orderedProductSalesB2B": {
+          "amount": 590.87,
+          "currencyCode": "USD"
+        }
+      }
+    },
+    {
+      "date": "2026-01-11",
+      "salesByDate": {
+        "orderedProductSales": {
+          "amount": 81381.4,
+          "currencyCode": "USD"
+        },
+        "orderedProductSalesB2B": {
+          "amount": 554.87,
+          "currencyCode": "USD"
+        }
+      }
+    },
+    {
+      "date": "2026-01-12",
+      "salesByDate": {
+        "orderedProductSales": {
+          "amount": 66299.13,
+          "currencyCode": "USD"
+        },
+        "orderedProductSalesB2B": {
+          "amount": 559.86,
+          "currencyCode": "USD"
+        }
+      }
+    },
+    {
+      "date": "2026-01-13",
+      "salesByDate": {
+        "orderedProductSales": {
+          "amount": 66060.12,
+          "currencyCode": "USD"
+        },
+        "orderedProductSalesB2B": {
+          "amount": 629.84,
+          "currencyCode": "USD"
+        }
+      }
+    },
+    {
+      "date": "2026-01-14",
+      "salesByDate": {
+        "orderedProductSales": {
+          "amount": 67815.19,
+          "currencyCode": "USD"
+        },
+        "orderedProductSalesB2B": {
+          "amount": 484.88,
+          "currencyCode": "USD"
+        }
+      }
+    },
+    {
+      "date": "2026-01-15",
+      "salesByDate": {
+        "orderedProductSales": {
+          "amount": 76717.62,
+          "currencyCode": "USD"
+        },
+        "orderedProductSalesB2B": {
+          "amount": 534.87,
+          "currencyCode": "USD"
+        }
+      }
+    },
+    {
+      "date": "2026-01-16",
+      "salesByDate": {
+        "orderedProductSales": {
+          "amount": 79075.04,
+          "currencyCode": "USD"
+        },
+        "orderedProductSalesB2B": {
+          "amount": 394.91,
+          "currencyCode": "USD"
+        }
+      }
+    },
+    {
+      "date": "2026-01-17",
+      "salesByDate": {
+        "orderedProductSales": {
+          "amount": 88351.91,
+          "currencyCode": "USD"
+        },
+        "orderedProductSalesB2B": {
+          "amount": 839.8,
+          "currencyCode": "USD"
+        }
+      }
+    },
+    {
+      "date": "2026-01-18",
+      "salesByDate": {
+        "orderedProductSales": {
+          "amount": 83619.03,
+          "currencyCode": "USD"
+        },
+        "orderedProductSalesB2B": {
+          "amount": 469.89,
+          "currencyCode": "USD"
+        }
+      }
+    },
+    {
+      "date": "2026-01-19",
+      "salesByDate": {
+        "orderedProductSales": {
+          "amount": 86553.52,
+          "currencyCode": "USD"
+        },
+        "orderedProductSalesB2B": {
+          "amount": 519.87,
+          "currencyCode": "USD"
+        }
+      }
+    },
+    {
+      "date": "2026-01-20",
+      "salesByDate": {
+        "orderedProductSales": {
+          "amount": 84988.94,
+          "currencyCode": "USD"
+        },
+        "orderedProductSalesB2B": {
+          "amount": 664.84,
+          "currencyCode": "USD"
+        }
+      }
+    },
+    {
+      "date": "2026-01-21",
+      "salesByDate": {
+        "orderedProductSales": {
+          "amount": 82928.42,
+          "currencyCode": "USD"
+        },
+        "orderedProductSalesB2B": {
+          "amount": 579.85,
+          "currencyCode": "USD"
+        }
+      }
+    },
+    {
+      "date": "2026-01-22",
+      "salesByDate": {
+        "orderedProductSales": {
+          "amount": 70048.16,
+          "currencyCode": "USD"
+        },
+        "orderedProductSalesB2B": {
+          "amount": 514.86,
+          "currencyCode": "USD"
+        }
+      }
+    },
+    {
+      "date": "2026-01-23",
+      "salesByDate": {
+        "orderedProductSales": {
+          "amount": 78169.21,
+          "currencyCode": "USD"
+        },
+        "orderedProductSalesB2B": {
+          "amount": 429.89,
+          "currencyCode": "USD"
+        }
+      }
+    },
+    {
+      "date": "2026-01-24",
+      "salesByDate": {
+        "orderedProductSales": {
+          "amount": 71976.83,
+          "currencyCode": "USD"
+        },
+        "orderedProductSalesB2B": {
+          "amount": 621.86,
+          "currencyCode": "USD"
+        }
+      }
+    },
+    {
+      "date": "2026-01-25",
+      "salesByDate": {
+        "orderedProductSales": {
+          "amount": 80023.91,
+          "currencyCode": "USD"
+        },
+        "orderedProductSalesB2B": {
+          "amount": 664.85,
+          "currencyCode": "USD"
+        }
+      }
+    },
+    {
+      "date": "2026-01-26",
+      "salesByDate": {
+        "orderedProductSales": {
+          "amount": 80731.75,
+          "currencyCode": "USD"
+        },
+        "orderedProductSalesB2B": {
+          "amount": 826.82,
+          "currencyCode": "USD"
+        }
+      }
+    },
+    {
+      "date": "2026-01-27",
+      "salesByDate": {
+        "orderedProductSales": {
+          "amount": 81441.28,
+          "currencyCode": "USD"
+        },
+        "orderedProductSalesB2B": {
+          "amount": 874.79,
+          "currencyCode": "USD"
+        }
+      }
+    },
+    {
+      "date": "2026-01-28",
+      "salesByDate": {
+        "orderedProductSales": {
+          "amount": 89379.84,
+          "currencyCode": "USD"
+        },
+        "orderedProductSalesB2B": {
+          "amount": 1268.72,
+          "currencyCode": "USD"
+        }
+      }
+    },
+    {
+      "date": "2026-01-29",
+      "salesByDate": {
+        "orderedProductSales": {
+          "amount": 91324.2,
+          "currencyCode": "USD"
+        },
+        "orderedProductSalesB2B": {
+          "amount": 1053.79,
+          "currencyCode": "USD"
+        }
+      }
+    },
+    {
+      "date": "2026-01-30",
+      "salesByDate": {
+        "orderedProductSales": {
+          "amount": 183857.42,
+          "currencyCode": "USD"
+        },
+        "orderedProductSalesB2B": {
+          "amount": 1616.57,
+          "currencyCode": "USD"
+        }
+      }
+    },
+    {
+      "date": "2026-01-31",
+      "salesByDate": {
+        "orderedProductSales": {
+          "amount": 177336.6,
+          "currencyCode": "USD"
+        },
+        "orderedProductSalesB2B": {
+          "amount": 1157.66,
+          "currencyCode": "USD"
+        }
+      }
+    }
+  ]
+}

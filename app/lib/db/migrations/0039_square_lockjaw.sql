@@ -1,0 +1,1 @@
+CREATE INDEX "idx_attribution_products_date_campaign" ON "daily_attribution_product_performance" USING btree ("date","campaign_id","advertiser_name");

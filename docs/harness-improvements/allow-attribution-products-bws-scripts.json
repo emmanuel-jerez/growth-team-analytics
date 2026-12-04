@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "allow-attribution-products-bws-scripts",
+  "origin": {
+    "repository": "beauty-co/growth-team-analytics",
+    "mr_iid": 362,
+    "commit_sha": "a6fbefee008a663b10bf16ea3b40e5dd348432c7",
+    "review_iteration": null,
+    "observed_at": "2026-07-30"
+  },
+  "observed_problem": {
+    "summary": "The checked-in BWS command policy rejected the new bounded Amazon Attribution Products ingest scripts before either command could run.",
+    "evidence": [
+      "A live development backfill invocation was deterministically rejected as BWS_UNBOUNDED_CHILD before any upstream request started.",
+      "Baseline hook evaluation passed 186 of 188 cases; only the exact development and guarded production Products commands failed, both with BWS_UNBOUNDED_CHILD."
+    ]
+  },
+  "smallest_durable_surface": {
+    "kind": "hook",
+    "paths": [
+      ".codex/hooks/command-policy.mjs",
+      ".codex/hooks/hooks.test.mjs",
+      "docs/harness-improvements/allow-attribution-products-bws-scripts.json"
+    ],
+    "durable_home": ".codex/hooks/command-policy.mjs"
+  },
+  "recurrence_evidence": [
+    "Both package scripts require the same BWS-injected Amazon Ads credentials used by the existing Attribution ingest.",
+    "The command policy uses an exact package-script allowlist, so every future invocation remains blocked until these two names are reviewed.",
+    "The separate host project-devctl rejection is outside this repository and is not addressed by this candidate."
+  ],
+  "evaluation": {
+    "method": "Run node .codex/hooks/hooks.test.mjs before and after the two exact allowlist additions, including positive commands and argument/suffix near-miss negatives.",
+    "baseline": "186 of 188 hook cases passed; the exact development and production Products commands were rejected as BWS_UNBOUNDED_CHILD, while both near-miss negatives passed.",
+    "candidate": "All 188 hook cases passed: both exact Products scripts were allowed and the argument and unreviewed-suffix near misses remained BWS_UNBOUNDED_CHILD.",
+    "result": "pass"
+  },
+  "maintenance_risk": {
+    "false_positive_risk": "Low: only two exact checked-in pnpm script names are added; arguments, arbitrary suffixes, shell expansion, and non-allowlisted children continue to fail closed.",
+    "ongoing_cost": "Low: keep the two entries synchronized with package.json if the Products scripts are renamed or removed."
+  },
+  "follow_up_mr_link": "https://gitlab.com/beauty-co/growth-team-analytics/-/merge_requests/364",
+  "review_outcome": "pending"
+}

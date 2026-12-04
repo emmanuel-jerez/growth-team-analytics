@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "validate-awaiting-merge-checkpoints",
+  "origin": {
+    "repository": "beauty-co/growth-team-analytics",
+    "mr_iid": 385,
+    "commit_sha": "5235ca59846f02545ebf2cfc42edcd0301469c89",
+    "review_iteration": 3,
+    "observed_at": "2026-08-03"
+  },
+  "observed_problem": {
+    "summary": "Blocked awaiting-merge living plans bypass checkpoint validation, allowing a self-checkpoint to record its parent SHA and cause a false resume mismatch.",
+    "evidence": [
+      "MR !385 review iteration 1 found stale pre-MR state in the blocked initiative plan after implementation and validation were complete.",
+      "MR !385 review iteration 3 found head_sha fixed to the prior reviewed commit even though the awaiting-merge checkpoint had advanced the source branch.",
+      "The current guidance validator returns before inspecting every blocked plan, including checkpoint_phase awaiting_merge."
+    ]
+  },
+  "smallest_durable_surface": {
+    "kind": "script",
+    "paths": [
+      "scripts/check-agent-guidance.mjs",
+      "scripts/check-agent-guidance.test.mjs"
+    ],
+    "durable_home": "scripts/check-agent-guidance.mjs"
+  },
+  "recurrence_evidence": [
+    "MR !385 review iteration 1 found stale state while the plan was active/pre-MR; iteration 3 later found an exact parent head_sha after the plan transitioned to blocked/awaiting-merge, and pnpm agent:check passed both states.",
+    "A fixture with status blocked, checkpoint_phase awaiting_merge, and an exact parent head_sha reproduces the validator miss."
+  ],
+  "evaluation": {
+    "method": "Run the focused guidance tests against exact-SHA, symbolic-SHA, and non-awaiting-merge blocked fixtures, then run pnpm agent:check.",
+    "baseline": "The exact-parent-SHA blocked awaiting-merge fixture passes because baseline validation skips all blocked plans.",
+    "candidate": "The exact-parent-SHA fixture fails, resolve_from_head_ref passes, and blocked plans in other phases remain out of scope.",
+    "result": "pass"
+  },
+  "maintenance_risk": {
+    "false_positive_risk": "Completed archival or externally blocked plans could be rejected if the rule were applied to all blocked states; the candidate gates only explicit awaiting_merge checkpoints.",
+    "ongoing_cost": "One narrow status/phase branch and three fixture cases extend the existing guidance validator without adding a parser or dependency."
+  },
+  "follow_up_mr_link": "https://gitlab.com/beauty-co/growth-team-analytics/-/merge_requests/388",
+  "review_outcome": "pending"
+}

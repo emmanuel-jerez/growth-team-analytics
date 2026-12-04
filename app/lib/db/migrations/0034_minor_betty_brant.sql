@@ -1,0 +1,1 @@
+ALTER TABLE "intelligems_attribution_crosswalk" ADD COLUMN "effective_to_inferred" boolean DEFAULT false NOT NULL;

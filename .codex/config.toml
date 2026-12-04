@@ -1,0 +1,29 @@
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+
+[features]
+# Keep project specialist collaboration explicit and bounded by the cap below.
+multi_agent = true
+# Experimental in Codex CLI 0.147.0. Enables focused user-input prompts outside
+# Plan mode instead of forcing the agent to guess through material ambiguity.
+default_mode_request_user_input = true
+
+[agents]
+max_concurrent_threads_per_session = 3
+
+[sandbox_workspace_write]
+network_access = false
+
+[mcp_servers.growth-analytics]
+command = "pnpm"
+args = ["mcp:analytics"]
+env_vars = ["AGENT_TOOLS_BASE_URL", "AGENT_TOOLS_TOKEN_CODEX"]
+enabled_tools = [
+  "daily_summary",
+  "attribution_grid",
+  "channel_targets",
+  "ingest_health",
+]
+default_tools_approval_mode = "writes"
+startup_timeout_sec = 15
+tool_timeout_sec = 30

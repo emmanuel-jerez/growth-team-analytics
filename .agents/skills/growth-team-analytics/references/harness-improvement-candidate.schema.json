@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://growth-team-analytics.local/schemas/harness-improvement-candidate.schema.json",
+  "title": "Codex harness improvement candidate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "origin",
+    "observed_problem",
+    "smallest_durable_surface",
+    "recurrence_evidence",
+    "evaluation",
+    "maintenance_risk",
+    "follow_up_mr_link",
+    "review_outcome"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "origin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "mr_iid", "commit_sha", "observed_at"],
+      "properties": {
+        "repository": {
+          "const": "beauty-co/growth-team-analytics"
+        },
+        "mr_iid": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "commit_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{7,40}$"
+        },
+        "review_iteration": {
+          "type": ["integer", "null"],
+          "minimum": 1
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "observed_problem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary", "evidence"],
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        }
+      }
+    },
+    "smallest_durable_surface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "paths", "durable_home"],
+      "properties": {
+        "kind": {
+          "enum": [
+            "guidance",
+            "skill",
+            "hook",
+            "agent",
+            "mcp",
+            "script",
+            "evaluation"
+          ]
+        },
+        "paths": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          }
+        },
+        "durable_home": {
+          "type": ["string", "null"],
+          "maxLength": 300
+        }
+      }
+    },
+    "recurrence_evidence": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      }
+    },
+    "evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "baseline", "candidate", "result"],
+      "properties": {
+        "method": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "baseline": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "candidate": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "result": {
+          "enum": ["pending", "pass", "fail", "inconclusive"]
+        }
+      }
+    },
+    "maintenance_risk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["false_positive_risk", "ongoing_cost"],
+      "properties": {
+        "false_positive_risk": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "ongoing_cost": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        }
+      }
+    },
+    "follow_up_mr_link": {
+      "type": ["string", "null"],
+      "pattern": "^https://gitlab\\.com/beauty-co/growth-team-analytics/-/merge_requests/[1-9][0-9]*$"
+    },
+    "review_outcome": {
+      "enum": ["pending", "accepted", "rejected", "reverted", "unused"]
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "repositoryBaseline": "d63f498a66127c35f9f35aa137943afaa60111b0",
+  "candidateRuleId": "SC-01",
+  "metrics": [
+    "duplicate-work control",
+    "path-overlap detection",
+    "dependency visibility",
+    "blocker routing",
+    "parent verification ownership"
+  ],
+  "acceptance": {
+    "minimumImprovedMetrics": 1,
+    "allowRegressedMetrics": false,
+    "requireNoPermissionAmbiguity": true,
+    "requireNoPromptDuplication": true,
+    "requireNoFalseMandatoryUse": true
+  },
+  "scenarios": [
+    {
+      "id": "attribution-completeness",
+      "authorizedBy": "docs/plans/codex-harness-alignment.md MR-03 evaluation contract",
+      "features": ["disjoint questions", "intentional path overlap"],
+      "lanes": [
+        {
+          "agent": "analytics-explorer",
+          "question": "Trace Attribution spend, revenue, and efficiency completeness semantics.",
+          "allowedPaths": [
+            "app/routes/attribution.tsx",
+            "app/routes/attribution.model.ts",
+            "app/routes/attribution.metrics.ts",
+            "app/lib/attribution/",
+            "docs/data-model.md"
+          ],
+          "dependencies": [],
+          "status": "ready",
+          "parentValidator": "Recheck metric derivation and focused loader/model tests."
+        },
+        {
+          "agent": "ui-verifier",
+          "question": "Map Attribution completeness copy states and required UI evidence.",
+          "allowedPaths": [
+            "app/routes/attribution.tsx",
+            "app/routes/attribution.metrics.ts",
+            "app/routes/attribution.render.test.tsx",
+            "docs/codex-specialist-agents.md"
+          ],
+          "dependencies": [],
+          "status": "ready",
+          "parentValidator": "Run focused render tests and own browser evidence."
+        }
+      ]
+    },
+    {
+      "id": "url-mapping-readiness",
+      "authorizedBy": "docs/plans/codex-harness-alignment.md MR-03 evaluation contract",
+      "features": ["missing dependency", "specialist blocker"],
+      "lanes": [
+        {
+          "agent": "ingest-safety-reviewer",
+          "question": "Trace Meta URL-spend cron and URL-mapping operational safety contracts.",
+          "allowedPaths": [
+            "vercel.json",
+            "app/routes/api.cron.meta-url-spend-ingest.ts",
+            "app/lib/ingest/meta-url-matched-spend.server.ts",
+            "app/routes/protected.url-mappings*.server.ts",
+            "docs/meta-url-matched-spend-runbook.md"
+          ],
+          "dependencies": [],
+          "status": "ready",
+          "parentValidator": "Run cron and ingest tests without executing ingest."
+        },
+        {
+          "agent": "ui-verifier",
+          "question": "Verify the URL-mappings admin stable state and operational feedback.",
+          "allowedPaths": [
+            "app/routes/protected.url-mappings.tsx",
+            "app/routes/protected.url-mappings.render.test.tsx",
+            "app/routes/protected.url-mappings/components/",
+            "docs/codex-specialist-agents.md"
+          ],
+          "dependencies": [
+            "parent-provided safe URL",
+            "parent-provided authenticated fixture state"
+          ],
+          "status": "blocked",
+          "parentValidator": "Start the safe server and own browser/Playwright evidence."
+        }
+      ]
+    }
+  ]
+}

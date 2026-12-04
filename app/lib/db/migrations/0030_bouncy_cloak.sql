@@ -1,0 +1,3 @@
+ALTER TABLE "tiktok_halo_baselines" ADD CONSTRAINT "tiktok_halo_baselines_period_start_monday_check" CHECK (EXTRACT(ISODOW FROM "tiktok_halo_baselines"."period_starts_on") = 1);--> statement-breakpoint
+ALTER TABLE "tiktok_halo_baselines" ADD CONSTRAINT "tiktok_halo_baselines_period_end_sunday_check" CHECK (EXTRACT(ISODOW FROM "tiktok_halo_baselines"."period_ends_on") = 7);--> statement-breakpoint
+ALTER TABLE "tiktok_halo_baselines" ADD CONSTRAINT "tiktok_halo_baselines_period_weeks_match_check" CHECK (("tiktok_halo_baselines"."period_ends_on" - "tiktok_halo_baselines"."period_starts_on" + 1) = "tiktok_halo_baselines"."weeks_included" * 7);

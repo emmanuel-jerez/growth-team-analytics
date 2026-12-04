@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "sweep-siblings-after-review-finding",
+  "origin": {
+    "repository": "beauty-co/growth-team-analytics",
+    "mr_iid": 428,
+    "commit_sha": "dd1e52d5cf16ea6f1b2a52803a22b0354f47ed03",
+    "review_iteration": 5,
+    "observed_at": "2026-08-10"
+  },
+  "observed_problem": {
+    "summary": "MR !428 needed five review iterations and four fix commits. Nine of its ten findings were present in the tree the first reviewer read; the loop kept re-finding additional copies of a claim already corrected elsewhere, because each round fixed only the location the reviewer named.",
+    "evidence": [
+      "The stale stored-totals claim occupied three rounds in four locations: schema.ts in round 1, docs/data-model.md in round 2, docs/AGENTS.md plus a re-tightened schema.ts in round 3.",
+      "A false navigational claim about cron sections occupied two rounds in one file: README.md line ~507 in round 3 and line ~398 in round 4, roughly 110 lines apart and introduced by the same commit.",
+      "Round 4 produced exactly one finding, whose fix commit message records that the sentence contradicted the correction made one screen further down the same file.",
+      "Round 1's fix commit copied an unverifiable claim (\"null for all stored history\") from one file into another, which round 3 then had to correct in both."
+    ]
+  },
+  "smallest_durable_surface": {
+    "kind": "guidance",
+    "paths": [
+      ".claude/skills/growth-team-analytics/workflows/mr-review-loop.md"
+    ],
+    "durable_home": ".claude/skills/growth-team-analytics/workflows/mr-review-loop.md"
+  },
+  "recurrence_evidence": [
+    "Two independent finding classes inside MR !428 each spanned multiple rounds for the same reason, so the pattern repeated within a single originating task.",
+    "docs/harness-improvements/stabilize-before-independent-review.json records MR !393 and MR !385 needing avoidable extra independent reviews, establishing preventable iteration count as a recurring cost in this repository even though its cause there was publication ordering rather than partial fixes.",
+    "The existing Before Each Reviewer step 1 anticipates a reviewer catching a problem in the previous round's fix, but says nothing about the same defect surviving untouched in another file, so the guidance had no rule to apply."
+  ],
+  "evaluation": {
+    "method": "Replay MR !428's ten findings against the candidate rule, attributing each to the commit that introduced its text with git log -S, and count the review iterations required when a fix must also correct every other location repeating what it corrected. A finding is absorbed only when a string-scoped search from an earlier round's correction reaches it.",
+    "baseline": "Five review iterations and four fix commits: rounds 1-4 each produced findings, two of which were later copies of a class already fixed in an earlier round.",
+    "candidate": "Round 1's sweep absorbs the round 2 data-model copy; round 3's absorbs the round 4 cron copy. Round 2 survives on its independent finding; round 3's overclaim survives because round 1 copied that wording rather than contradicting it. Four iterations, three fix commits, same final tip. The sharpened stop condition fires at baseline round 3, where the stored-totals class reaches a third location, and stays silent with the sweep active because it never reaches a third attempt.",
+    "result": "pass"
+  },
+  "maintenance_risk": {
+    "false_positive_risk": "Two ways to be wrong. A sweep can over-reach and pull unrelated work into a review MR, which the loop's own scope rule forbids; the step is bounded to text occurrences inside files the branch already touches. A sweep also amplifies a bad correction to every occurrence instead of one, the failure MR !428 hit when round 1 copied an unverifiable claim into a second file; step 1 and the step's own rewording caveat are what hold that, so a sweep is only as safe as the fix it propagates.",
+    "ongoing_cost": "One step in one workflow file plus a sharpened stop condition. No new command, runtime dependency, credential, or CI surface; the per-round cost is one search before pushing a fix."
+  },
+  "follow_up_mr_link": "https://gitlab.com/beauty-co/growth-team-analytics/-/merge_requests/432",
+  "review_outcome": "pending"
+}

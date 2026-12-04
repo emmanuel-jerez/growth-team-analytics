@@ -1,0 +1,10 @@
+diff --git a/app/lib/formatting/metrics.test.ts b/app/lib/formatting/metrics.test.ts
+index 89d58ac..4cb3420 100644
+--- a/app/lib/formatting/metrics.test.ts
++++ b/app/lib/formatting/metrics.test.ts
+@@ -79,4 +79,5 @@ describe("present display formatters", () => {
+   it("formats counts and short ISO dates", () => {
++    expect(formatCount(0, "day", "days")).toBe("0 days");
+     expect(formatCount(1, "day", "days")).toBe("1 day");
+     expect(formatCount(2, "day", "days")).toBe("2 days");
+     expect(formatDateShort("2026-06-03")).toBe("6/3");

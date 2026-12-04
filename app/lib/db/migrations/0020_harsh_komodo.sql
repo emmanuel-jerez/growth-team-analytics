@@ -1,0 +1,2 @@
+ALTER TABLE "weekly_unit_demand_forecasts" ADD CONSTRAINT "weekly_unit_demand_forecasts_units_int_range_check" CHECK ("weekly_unit_demand_forecasts"."forecasted_units" <= 2147483647);--> statement-breakpoint
+ALTER TABLE "weekly_unit_demand_forecasts" ADD CONSTRAINT "weekly_unit_demand_forecasts_week_start_monday_check" CHECK (EXTRACT(ISODOW FROM "weekly_unit_demand_forecasts"."week_start_date") = 1);
